@@ -602,7 +602,13 @@
 
                 if (savedProds) state.products = JSON.parse(savedProds);
                 if (savedCats) state.categories = JSON.parse(savedCats);
-                if (savedSets) state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSets) };
+                if (savedSets) {
+                    const parsedSets = JSON.parse(savedSets);
+                    if (parsedSets.storeName && parsedSets.storeName.includes('هيلو كيتي')) {
+                        parsedSets.storeName = DEFAULT_SETTINGS.storeName;
+                    }
+                    state.settings = { ...DEFAULT_SETTINGS, ...parsedSets };
+                }
                 if (savedCart) state.cart = JSON.parse(savedCart);
                 if (savedGh) state.github = { ...state.github, ...JSON.parse(savedGh) };
                 if (savedAdmin === 'true') state.isAdminLoggedIn = true;
@@ -623,22 +629,68 @@
             }
         }
 
+        // دالة مساعدة لتوحيد مفاتيح المنتج سواء كانت بالإنجليزية أو مترجمة للعربية
+        function normalizeProductItem(raw) {
+            if (!raw || typeof raw !== 'object') return null;
+            const id = raw.id || raw['بطاقة تعريف'] || raw['معرف'] || ('nonah_prod_' + Date.now() + Math.random());
+            const name = raw.name || raw['اسم'] || raw['الاسم'] || '';
+            const price = parseFloat(raw.price ?? raw['سعر'] ?? raw['السعر'] ?? 0) || 0;
+            const category = raw.category || raw['فئة'] || raw['القسم'] || 'عام';
+            const description = raw.description || raw['وصف'] || raw['الوصف'] || '';
+            const createdAt = raw.createdAt || raw['تاريخ الإنشاء'] || Date.now();
+            let images = [];
+            if (Array.isArray(raw.images)) images = raw.images;
+            else if (Array.isArray(raw['صور'])) images = raw['صور'];
+            else if (raw.image) images = [raw.image];
+            else if (raw['صورة']) images = [raw['صورة']];
+            images = images.slice(0, MAX_PRODUCT_IMAGES);
+            return {
+                id,
+                name,
+                price,
+                category,
+                description,
+                images,
+                image: images[0] || '',
+                createdAt
+            };
+        }
+
         // جلب الكتالوج المنشور (products.json) للزوار
         async function fetchRemoteCatalog() {
             try {
+                let data = null;
+                // المحاولة الأولى: الجلب المباشر من مسار الموقع
                 const res = await fetch(`./products.json?t=${Date.now()}`);
                 if (res.ok) {
-                    const data = await res.json();
-                    if (Array.isArray(data.products)) {
-                        state.products = data.products;
+                    data = await res.json();
+                } else if (state.github.owner && state.github.repo) {
+                    // المحاولة الثانية: الجلب عبر رابط GitHub Raw إذا كان الموقع يعمل محلياً أو لم يتحدث GitHub Pages بعد
+                    const branch = state.github.branch || 'main';
+                    const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(state.github.owner)}/${encodeURIComponent(state.github.repo)}/${encodeURIComponent(branch)}/products.json?t=${Date.now()}`;
+                    const rawRes = await fetch(rawUrl);
+                    if (rawRes.ok) data = await rawRes.json();
+                }
+
+                if (data && typeof data === 'object') {
+                    const rawProducts = Array.isArray(data.products) ? data.products : (Array.isArray(data['منتجات']) ? data['منتجات'] : null);
+                    if (rawProducts) {
+                        state.products = rawProducts.map(normalizeProductItem).filter(Boolean);
                     }
-                    if (Array.isArray(data.categories) && data.categories.length > 0) {
-                        state.categories = data.categories;
+                    const rawCategories = Array.isArray(data.categories) ? data.categories : (Array.isArray(data['فئات']) ? data['فئات'] : null);
+                    if (rawCategories && rawCategories.length > 0) {
+                        state.categories = rawCategories;
                     }
-                    if (data.publicSettings) {
-                        state.settings.storeName = data.publicSettings.storeName || state.settings.storeName;
-                        state.settings.currency = data.publicSettings.currency || state.settings.currency;
-                        state.settings.whatsapp = data.publicSettings.whatsapp || state.settings.whatsapp;
+                    const pubSet = data.publicSettings || data['الإعدادات العامة'];
+                    if (pubSet) {
+                        const incomingName = pubSet.storeName || pubSet['اسم المتجر'] || '';
+                        if (incomingName && !incomingName.includes('هيلو كيتي') && !incomingName.includes('نونا')) {
+                            state.settings.storeName = incomingName;
+                        } else {
+                            state.settings.storeName = DEFAULT_SETTINGS.storeName;
+                        }
+                        state.settings.currency = pubSet.currency || pubSet['عملة'] || state.settings.currency;
+                        state.settings.whatsapp = pubSet.whatsapp || pubSet['واتساب'] || state.settings.whatsapp;
                     }
                     persistLocalState();
                     applySettingsToUI();
