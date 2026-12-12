@@ -1,10 +1,11 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>متجر هيلوكيتي | عالم الأناقة واللطافة</title>
-    <!-- استدعاء خط Tajawal و Cairo من Google Fonts -->
+    <!-- خطوط Google العربية العصرية -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -29,9 +30,8 @@
                             700: '#be1256',
                             800: '#9d134a',
                             900: '#831441',
-                        },
-                        pearl: '#fffbfd',
-                        blush: '#fdf2f6'
+                            950: '#4c0521',
+                        }
                     },
                     boxShadow: {
                         'kawaii': '0 10px 30px -5px rgba(244, 63, 133, 0.14)',
@@ -49,7 +49,7 @@
             overflow-x: hidden;
         }
 
-        /* شريط التمرير الوردي الأنيق */
+        /* شريط التمرير الوردي */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -112,10 +112,10 @@
 
         /* تأثير الزجاج المصنفر */
         .glass-panel {
-            background: rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.82);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 201, 222, 0.6);
+            border-bottom: 1px solid rgba(255, 201, 222, 0.65);
         }
 
         /* انزلاق السلة الجانبية */
@@ -134,17 +134,17 @@
     <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- =====================================================================
-         الهيدر العلوي (مخصص للزوار فقط بدون أي أزرار إدارة)
+         الهيدر العلوي (واجهة الزوار فقط)
     ===================================================================== -->
-    <header class="sticky top-0 z-30 glass-panel shadow-xs">
+    <header class="sticky top-0 z-30 glass-panel shadow-2xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
                 
-                <!-- شعار واسم متجر هيلوكيتي مع فيونكة SVG -->
+                <!-- شعار واسم متجر هيلوكيتي -->
                 <div class="flex items-center gap-3 shrink-0 cursor-pointer group" onclick="resetFilters()">
                     <div class="w-11 h-11 sm:w-12 sm:h-12 bg-gradient-to-br from-kitty-400 to-kitty-600 text-white rounded-2xl flex items-center justify-center shadow-kawaii group-hover:scale-105 transition-transform">
-                        <!-- فيونكة هيلو كيتي SVG -->
-                        <svg class="w-7 h-7 drop-shadow-xs" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- فيونكة هيلوكيتي SVG -->
+                        <svg class="w-7 h-7 drop-shadow-2xs" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M27 16C19 7 6 4 4 17C2 30 14 37 26 27" fill="#FF3B8D" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
                             <path d="M37 16C45 7 58 4 60 17C62 30 50 37 38 27" fill="#FF3B8D" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
                             <circle cx="15" cy="20" r="3" fill="#FFFFFF" fill-opacity="0.6"/>
@@ -153,11 +153,9 @@
                         </svg>
                     </div>
                     <div>
-                        <div class="flex items-center gap-1.5">
-                            <h1 id="header-store-name" class="text-xl sm:text-2xl font-extrabold bg-gradient-to-l from-kitty-700 to-kitty-500 bg-clip-text text-transparent tracking-tight">
-                                متجر هيلوكيتي
-                            </h1>
-                        </div>
+                        <h1 id="header-store-name" class="text-xl sm:text-2xl font-extrabold bg-gradient-to-l from-kitty-700 to-kitty-500 bg-clip-text text-transparent tracking-tight">
+                            متجر هيلوكيتي
+                        </h1>
                         <p class="text-[11px] sm:text-xs text-kitty-600/80 font-medium hidden sm:block">لمسات وردية ساحرة لكل يوم</p>
                     </div>
                 </div>
@@ -173,7 +171,7 @@
                     </div>
                 </div>
 
-                <!-- أيقونة سلة المشتريات للزوار -->
+                <!-- أيقونة حقيبة التسوق للزوار -->
                 <div class="flex items-center gap-2 sm:gap-3">
                     <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2.5 bg-gradient-to-l from-kitty-500 to-kitty-400 hover:from-kitty-600 hover:to-kitty-500 text-white px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all shadow-kawaii active:scale-95">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -204,7 +202,7 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <div id="hero-banner" class="animated-kitty-gradient rounded-[2rem] p-7 sm:p-11 border border-kitty-200/80 shadow-kawaii relative overflow-hidden">
             
-            <!-- حاوية الجزيئات والفيونكات المتحركة الحية (Canvas / SVG) -->
+            <!-- حاوية الجزيئات والفيونكات المتحركة الحية -->
             <div id="floating-particles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
 
             <!-- فيونكة كيتي كبيرة زخرفية تطفو في الخلفية -->
@@ -241,7 +239,7 @@
     </section>
 
     <!-- =====================================================================
-         قسم التصنيفات وعرض المنتجات (فارغ افتراضياً)
+         قسم التصنيفات وعرض المنتجات (فارغ افتراضياً ويُجلب من GitHub تلقائياً)
     ===================================================================== -->
     <main id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
         
@@ -261,15 +259,25 @@
             </div>
         </div>
 
-        <!-- شبكة عرض المنتجات -->
-        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            <!-- يتم حقن بطاقات المنتجات المضافة هنا -->
+        <!-- مؤشر تحميل المنتجات من المستودع -->
+        <div id="loading-indicator" class="hidden text-center py-12">
+            <div class="inline-flex items-center gap-2.5 bg-white border border-kitty-200 text-kitty-700 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-2xs">
+                <svg class="w-4 h-4 animate-spin text-kitty-600" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                </svg>
+                <span>جاري تحميل أحدث منتجات متجر هيلوكيتي...</span>
+            </div>
         </div>
 
-        <!-- الحالة الفارغة الأنيقة (تظهر عندما يكون المتجر فارغاً تماماً في البداية) -->
-        <div id="empty-state" class="text-center py-16 px-6 bg-white/80 backdrop-blur-xs rounded-[2rem] border-2 border-dashed border-kitty-200 shadow-2xs">
+        <!-- شبكة عرض المنتجات -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- يتم حقن بطاقات المنتجات هنا -->
+        </div>
+
+        <!-- الحالة الفارغة الأنيقة -->
+        <div id="empty-state" class="hidden text-center py-16 px-6 bg-white/80 backdrop-blur-xs rounded-[2rem] border-2 border-dashed border-kitty-200 shadow-2xs">
             <div class="w-20 h-20 bg-kitty-100/80 text-kitty-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner animate-float-slow">
-                <!-- أيقونة فيونكة لطيفة -->
                 <svg class="w-11 h-11" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M27 16C19 7 6 4 4 17C2 30 14 37 26 27" fill="#FF66A1" stroke="#F43F85" stroke-width="2.5" stroke-linejoin="round"/>
                     <path d="M37 16C45 7 58 4 60 17C62 30 50 37 38 27" fill="#FF66A1" stroke="#F43F85" stroke-width="2.5" stroke-linejoin="round"/>
@@ -288,7 +296,7 @@
     </main>
 
     <!-- =====================================================================
-         الفوتر (يحتوي في الأسفل على زر "الدخول لإدارة المتجر" المخفي عن الواجهة)
+         الفوتر (زر "الدخول لإدارة المتجر" المخفي في الأسفل فقط)
     ===================================================================== -->
     <footer class="bg-white border-t border-kitty-100 mt-16 py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-kitty-800/70">
@@ -322,7 +330,7 @@
                 </svg>
             </div>
             <h3 class="text-xl font-extrabold text-kitty-950 mb-1">الدخول لإدارة المتجر</h3>
-            <p class="text-xs text-slate-500 mb-5">هذه المنطقة مخصصة لمالك المتجر فقط لإضافة وتعديل الأصناف.</p>
+            <p class="text-xs text-slate-500 mb-5">هذه المنطقة مخصصة لمالك المتجر فقط لإضافة وتعديل الأصناف ونشرها للجميع.</p>
             
             <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
                 <div>
@@ -343,7 +351,7 @@
     </div>
 
     <!-- =====================================================================
-         لوحة تحكم الإدارة والرفع (تظهر فقط بعد تسجيل الدخول كمدير)
+         لوحة تحكم الإدارة والرفع والمزامنة التلقائية مع GitHub
     ===================================================================== -->
     <div id="admin-modal" class="fixed inset-0 z-50 hidden">
         <div class="fixed inset-0 bg-kitty-950/50 backdrop-blur-xs transition-opacity" onclick="closeAdminModal()"></div>
@@ -361,15 +369,20 @@
                             </svg>
                         </div>
                         <div>
-                            <h2 class="text-base sm:text-lg font-extrabold">لوحة إدارة متجر هيلوكيتي</h2>
-                            <p class="text-[11px] text-kitty-100">إضافة الأصناف، رفع الصور، إدارة الأقسام وتصدير المتجر</p>
+                            <div class="flex items-center gap-2">
+                                <h2 class="text-base sm:text-lg font-extrabold">لوحة إدارة متجر هيلوكيتي</h2>
+                                <span id="github-status-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white">
+                                    غير مربوط بـ GitHub
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-kitty-100">إضافة الأصناف ورفع الصور ومزامنتها تلقائياً للجميع</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
                         <button onclick="logoutAdmin()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-full transition-colors">
-                            تسجيل الخروج
+                            خروج
                         </button>
-                        <button onclick="closeAdminModal()" class="p-2 text-white/80 hover:text-white hover:bg-white/15 rounded-full transition-colors" title="إغلاق النافذة">
+                        <button onclick="closeAdminModal()" class="p-2 text-white/80 hover:text-white hover:bg-white/15 rounded-full transition-colors" title="إغلاق">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                             </svg>
@@ -377,7 +390,7 @@
                     </div>
                 </div>
 
-                <!-- تبويبات لوحة التحكم -->
+                <!-- تبويبات لوحة التحكم الأربعة -->
                 <div class="flex border-b border-kitty-100 bg-kitty-50/60 px-6 shrink-0 overflow-x-auto no-scrollbar">
                     <button onclick="switchAdminTab('add')" id="tab-btn-add" class="py-3.5 px-4 text-xs sm:text-sm font-extrabold border-b-2 border-kitty-600 text-kitty-700 whitespace-nowrap">
                         <span id="form-tab-title">+ إضافة صنف جديد</span>
@@ -388,9 +401,15 @@
                     <button onclick="switchAdminTab('categories')" id="tab-btn-categories" class="py-3.5 px-4 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-kitty-700 whitespace-nowrap">
                         إدارة الأقسام
                     </button>
-                    <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="py-3.5 px-4 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-kitty-700 whitespace-nowrap">
-                        الإعدادات وتصدير HTML
+                    <button onclick="switchAdminTab('github')" id="tab-btn-github" class="py-3.5 px-4 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-kitty-700 whitespace-nowrap">
+                        ربط GitHub للنشر التلقائي
                     </button>
+                </div>
+
+                <!-- شريط تنبيه في حال عدم ربط GitHub بعد -->
+                <div id="github-warning-banner" class="bg-amber-50 border-b border-amber-200 px-6 py-2.5 flex items-center justify-between gap-2 text-xs text-amber-800 shrink-0">
+                    <span>⚠️ لم يتم ربط حساب GitHub بعد؛ التغييرات ستُحفظ محلياً فقط حتى تقوم بربط المستودع لتظهر للجميع تلقائياً.</span>
+                    <button onclick="switchAdminTab('github')" class="font-extrabold underline text-amber-900 shrink-0">اربط الآن</button>
                 </div>
 
                 <!-- محتوى لوحة التحكم -->
@@ -423,7 +442,6 @@
                                         <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">القسم / التصنيف <span class="text-kitty-600">*</span></label>
                                         <select id="prod-category-select" onchange="handleCategorySelectChange(this.value)" 
                                             class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm focus:border-kitty-500 focus:ring-2 focus:ring-kitty-100 outline-none bg-white">
-                                            <!-- يتم تعبئتها بالأقسام -->
                                         </select>
                                         <input type="text" id="prod-new-category-input" placeholder="اكتبي اسم القسم الجديد..." 
                                             class="hidden mt-2 w-full border border-kitty-300 bg-kitty-50/50 rounded-2xl px-4 py-2 text-xs focus:border-kitty-500 outline-none">
@@ -449,14 +467,13 @@
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                                             </svg>
                                             <p class="text-xs text-kitty-700 font-bold">ارفعي صورة الصنف من جهازك</p>
-                                            <p class="text-[11px] text-slate-400 mt-0.5">يتم ضغط الصورة تلقائياً لأفضل أداء</p>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">يتم ضغط الصورة تلقائياً للنشر السريع</p>
                                         </div>
                                         <button type="button" id="clear-img-btn" onclick="clearProductImage()" class="hidden absolute top-2 left-2 bg-red-500 text-white px-2.5 py-1 rounded-full text-xs font-bold shadow hover:bg-red-600">
                                             إزالة
                                         </button>
                                     </div>
 
-                                    <!-- زر رفع الصورة من الجهاز/الهاتف -->
                                     <label class="w-full flex items-center justify-center gap-2 bg-white hover:bg-kitty-100/70 text-kitty-700 border border-kitty-300 font-bold text-xs py-3 px-4 rounded-2xl cursor-pointer transition-all shadow-2xs">
                                         <svg class="w-4 h-4 text-kitty-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
@@ -467,8 +484,8 @@
                                 </div>
 
                                 <div class="mt-4 pt-3 border-t border-kitty-200/70 flex items-center gap-2">
-                                    <button type="submit" class="flex-1 bg-kitty-600 hover:bg-kitty-700 text-white font-bold py-3 px-4 rounded-2xl text-sm shadow-kawaii transition-all">
-                                        حفظ ونشر الصنف
+                                    <button type="submit" id="save-product-btn" class="flex-1 bg-kitty-600 hover:bg-kitty-700 text-white font-bold py-3 px-4 rounded-2xl text-sm shadow-kawaii transition-all flex items-center justify-center gap-2">
+                                        <span>حفظ ونشر الصنف للجميع</span>
                                     </button>
                                     <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 px-3 rounded-2xl text-xs">
                                         إلغاء
@@ -481,13 +498,12 @@
                     <!-- التبويب 2: إدارة الأصناف المضافة -->
                     <div id="admin-tab-manage" class="hidden space-y-4">
                         <div class="flex items-center justify-between">
-                            <p class="text-xs sm:text-sm text-slate-600">يمكنك تعديل أسعار وبيانات الأصناف المضافة أو حذفها.</p>
+                            <p class="text-xs sm:text-sm text-slate-600">أي تعديل أو حذف هنا ينعكس تلقائياً في مستودع GitHub وعند جميع الزوار.</p>
                             <button onclick="switchAdminTab('add'); resetProductForm();" class="bg-kitty-600 text-white text-xs font-bold px-4 py-2 rounded-full hover:bg-kitty-700 shadow-2xs">
                                 + إضافة صنف
                             </button>
                         </div>
                         <div id="admin-products-list" class="divide-y divide-kitty-100 border border-kitty-200 rounded-2xl overflow-hidden bg-white">
-                            <!-- قائمة الأصناف -->
                         </div>
                     </div>
 
@@ -507,15 +523,60 @@
                         <div>
                             <h4 class="text-xs font-bold text-slate-500 mb-2">الأقسام الحالية في المتجر:</h4>
                             <div id="admin-categories-list" class="flex flex-wrap gap-2">
-                                <!-- قائمة الأقسام القابلة للحذف -->
                             </div>
                         </div>
                     </div>
 
-                    <!-- التبويب 4: إعدادات المتجر وتصدير ملف HTML كامل -->
-                    <div id="admin-tab-settings" class="hidden space-y-6">
-                        <div class="bg-kitty-50/60 p-5 rounded-3xl border border-kitty-200 space-y-4">
-                            <h3 class="font-extrabold text-kitty-950 text-sm sm:text-base">إعدادات المتجر والأمان</h3>
+                    <!-- التبويب 4: ربط GitHub للنشر التلقائي وإعدادات المتجر -->
+                    <div id="admin-tab-github" class="hidden space-y-6">
+                        
+                        <!-- بطاقة إعدادات GitHub API -->
+                        <div class="bg-gradient-to-l from-kitty-50 to-white p-5 rounded-3xl border border-kitty-200 space-y-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h3 class="font-extrabold text-kitty-950 text-sm sm:text-base flex items-center gap-2">
+                                        <span>إعدادات الربط التلقائي مع مستودع GitHub</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                        أدخل بيانات مستودعك ورمز الوصول (Token) مرة واحدة ليتم حفظ جميع الأصناف والصور تلقائياً في ملف <code class="bg-kitty-100 text-kitty-800 px-1.5 py-0.5 rounded">products.json</code> داخل مستودعك وتظهر للجميع فوراً.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" dir="ltr">
+                                <div class="text-right">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">اسم المستخدم (GitHub Owner) <span class="text-kitty-600">*</span></label>
+                                    <input type="text" id="gh-owner" placeholder="username" class="w-full bg-white border border-kitty-200 rounded-2xl px-3.5 py-2.5 text-sm outline-none focus:border-kitty-500 text-left">
+                                </div>
+                                <div class="text-right">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">اسم المستودع (Repository) <span class="text-kitty-600">*</span></label>
+                                    <input type="text" id="gh-repo" placeholder="hellokitty-store" class="w-full bg-white border border-kitty-200 rounded-2xl px-3.5 py-2.5 text-sm outline-none focus:border-kitty-500 text-left">
+                                </div>
+                                <div class="text-right">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">اسم الفرع (Branch)</label>
+                                    <input type="text" id="gh-branch" value="main" placeholder="main" class="w-full bg-white border border-kitty-200 rounded-2xl px-3.5 py-2.5 text-sm outline-none focus:border-kitty-500 text-left">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">رمز الوصول الشخصي (GitHub Personal Access Token) <span class="text-kitty-600">*</span></label>
+                                <input type="password" id="gh-token" dir="ltr" placeholder="github_pat_xxxxxxxxxxxxxxxxxxxx" class="w-full bg-white border border-kitty-200 rounded-2xl px-3.5 py-2.5 text-sm outline-none focus:border-kitty-500 text-left font-mono">
+                                <p class="text-[11px] text-slate-500 mt-1">يُحفظ هذا الرمز في متصفحك فقط ولا يظهر للزوار. تأكد من منحه صلاحية <strong class="text-kitty-700">Contents: Read and write</strong>.</p>
+                            </div>
+
+                            <div class="pt-1 flex flex-wrap items-center gap-3">
+                                <button type="button" id="test-gh-btn" onclick="saveAndTestGitHubConnection()" class="bg-kitty-600 hover:bg-kitty-700 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full shadow-kawaii transition-all flex items-center gap-2">
+                                    <span>حفظ واختبار الاتصال بـ GitHub</span>
+                                </button>
+                                <button type="button" onclick="syncToGitHubNow()" class="bg-white hover:bg-kitty-50 text-kitty-700 border border-kitty-300 text-xs font-bold px-4 py-2.5 rounded-full transition-all">
+                                    مزامنة البيانات الآن
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- إعدادات المتجر العامة (العملة، واتساب، كلمة المرور) -->
+                        <div class="bg-kitty-50/50 p-5 rounded-3xl border border-kitty-200 space-y-4">
+                            <h3 class="font-extrabold text-kitty-950 text-sm sm:text-base">إعدادات المتجر والطلبات</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-600 mb-1">العملة المستخدمة</label>
@@ -537,27 +598,12 @@
                                 </div>
                             </div>
                             <div class="pt-1">
-                                <button onclick="saveStoreSettings()" class="bg-kitty-600 hover:bg-kitty-700 text-white text-xs font-bold px-6 py-2.5 rounded-full shadow-2xs transition-all">
-                                    حفظ التغييرات
+                                <button onclick="saveStoreSettings()" class="bg-kitty-700 hover:bg-kitty-800 text-white text-xs font-bold px-6 py-2.5 rounded-full shadow-2xs transition-all">
+                                    حفظ إعدادات المتجر
                                 </button>
                             </div>
                         </div>
 
-                        <!-- تصدير وحفظ ملف index.html كامل -->
-                        <div class="bg-gradient-to-l from-kitty-100/80 to-white p-5 rounded-3xl border border-kitty-200 space-y-3">
-                            <h3 class="font-extrabold text-kitty-950 text-sm sm:text-base">تصدير وحفظ ملف index.html كامل</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">
-                                يتم حفظ كافة الأصناف والصور تلقائياً في متصفحك. وعند الضغط على الزر أدناه، سيتم تنزيل ملف <strong>index.html</strong> محدث يحتوي بداخله على كافة منتجاتك وصورك وأقسامك لتتمكن من رفعه على أي استضافة ومشاركته مع الزبائن مباشرة دون فقدان البيانات.
-                            </p>
-                            <div class="flex flex-wrap gap-3 pt-2">
-                                <button onclick="downloadStandaloneHTML()" class="bg-kitty-600 hover:bg-kitty-700 text-white text-xs font-bold px-5 py-3 rounded-full shadow-kawaii transition-all flex items-center gap-2">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                                    </svg>
-                                    <span>تصدير وحفظ ملف index.html كامل</span>
-                                </button>
-                            </div>
-                        </div>
                     </div>
 
                 </div>
@@ -572,7 +618,6 @@
         <div class="fixed inset-0 bg-kitty-950/40 backdrop-blur-xs transition-opacity" onclick="toggleCartDrawer(false)"></div>
         
         <div class="fixed inset-y-0 left-0 w-full max-w-md bg-white shadow-2xl z-10 flex flex-col drawer-enter">
-            <!-- رأس السلة -->
             <div class="px-6 py-4 border-b border-kitty-100 flex items-center justify-between bg-kitty-50/80">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-kitty-500"></span>
@@ -585,12 +630,9 @@
                 </button>
             </div>
 
-            <!-- محتوى السلة -->
             <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
-                <!-- عناصر السلة -->
             </div>
 
-            <!-- ملخص الطلب وإرساله عبر واتساب -->
             <div id="cart-footer" class="border-t border-kitty-100 p-6 bg-kitty-50/50 space-y-4">
                 <div class="flex items-center justify-between text-base font-extrabold text-kitty-950">
                     <span>الإجمالي الكلي:</span>
@@ -613,33 +655,36 @@
     </div>
 
     <!-- =====================================================================
-         المنطق البرمجي المتكامل لمتجر هيلوكيتي (JavaScript)
+         المنطق البرمجي المتكامل والمزامنة التلقائية مع GitHub API
     ===================================================================== -->
-    <script id="store-script">
-        // البيانات الأولية للمتجر (فارغة تماماً من المنتجات والصور الافتراضية كما طلبتِ)
-        const INITIAL_STORE_DATA = /*STORE_DATA_START*/{
-            settings: {
-                storeName: "متجر هيلوكيتي",
-                currency: "ر.س",
-                whatsapp: "",
-                adminPassword: "1234"
-            },
-            categories: ["إكسسوارات", "حقائب", "ملابس", "هدايا"],
-            products: []
-        }/*STORE_DATA_END*/;
+    <script>
+        const DEFAULT_CATEGORIES = ["إكسسوارات", "حقائب", "ملابس", "هدايا"];
+        const DEFAULT_SETTINGS = {
+            storeName: "متجر هيلوكيتي",
+            currency: "ر.س",
+            whatsapp: "",
+            adminPassword: "1234"
+        };
 
         const STORAGE_KEYS = {
-            PRODUCTS: 'hellokitty_store_products_v1',
-            SETTINGS: 'hellokitty_store_settings_v1',
-            CATEGORIES: 'hellokitty_store_categories_v1',
-            CART: 'hellokitty_store_cart_v1',
-            ADMIN_SESSION: 'hellokitty_admin_logged_in'
+            PRODUCTS: 'hk_store_products_v2',
+            SETTINGS: 'hk_store_settings_v2',
+            CATEGORIES: 'hk_store_categories_v2',
+            CART: 'hk_store_cart_v2',
+            GITHUB: 'hk_store_github_config_v2',
+            ADMIN_SESSION: 'hk_admin_session_v2'
         };
 
         let state = {
             products: [],
-            categories: [],
-            settings: {},
+            categories: [...DEFAULT_CATEGORIES],
+            settings: { ...DEFAULT_SETTINGS },
+            github: {
+                owner: '',
+                repo: '',
+                branch: 'main',
+                token: ''
+            },
             cart: [],
             selectedCategory: 'الكل',
             searchQuery: '',
@@ -648,27 +693,26 @@
             isAdminLoggedIn: false
         };
 
-        // تهيئة الصفحة عند التحميل
-        window.addEventListener('DOMContentLoaded', () => {
+        // تهيئة المتجر عند الفتح
+        window.addEventListener('DOMContentLoaded', async () => {
             initFloatingParticles();
-            loadState();
+            loadLocalState();
             applySettingsToUI();
             renderCategories();
-            renderProducts();
             updateCartUI();
+            
+            // جلب أحدث البيانات من ملف products.json المنشور في المستودع لجميع الزوار
+            await fetchRemoteCatalog();
         });
 
-        // توليد القلوب والفيونكات والنجوم الطافية في البانر الحي
+        // توليد العناصر اللطيفة الطافية في البانر الحي
         function initFloatingParticles() {
             const container = document.getElementById('floating-particles');
             if (!container) return;
 
             const shapes = [
-                // قلب صغير
                 `<svg class="w-5 h-5 text-kitty-400/50" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
-                // نجمة لامعة
                 `<svg class="w-5 h-5 text-amber-400/60" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/></svg>`,
-                // فيونكة مصغرة
                 `<svg class="w-7 h-5 text-kitty-500/40" viewBox="0 0 64 44" fill="currentColor"><path d="M27 16C19 7 6 4 4 17C2 30 14 37 26 27"/><path d="M37 16C45 7 58 4 60 17C62 30 50 37 38 27"/><circle cx="32" cy="22" r="7"/></svg>`
             ];
 
@@ -689,39 +733,226 @@
             }).join('');
         }
 
-        // تحميل البيانات المحفوظة
-        function loadState() {
+        // تحميل الإعدادات والبيانات المحلية
+        function loadLocalState() {
             try {
                 const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
                 const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
                 const savedCategories = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
+                const savedGithub = localStorage.getItem(STORAGE_KEYS.GITHUB);
                 const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
                 const adminSession = sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION);
 
-                state.products = savedProducts ? JSON.parse(savedProducts) : [...INITIAL_STORE_DATA.products];
-                state.settings = savedSettings ? JSON.parse(savedSettings) : { ...INITIAL_STORE_DATA.settings };
-                state.categories = savedCategories ? JSON.parse(savedCategories) : [...INITIAL_STORE_DATA.categories];
-                state.cart = savedCart ? JSON.parse(savedCart) : [];
+                if (savedProducts) state.products = JSON.parse(savedProducts);
+                if (savedSettings) state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
+                if (savedCategories) state.categories = JSON.parse(savedCategories);
+                if (savedGithub) state.github = { ...state.github, ...JSON.parse(savedGithub) };
+                if (savedCart) state.cart = JSON.parse(savedCart);
                 state.isAdminLoggedIn = adminSession === 'true';
             } catch (e) {
-                state.products = [...INITIAL_STORE_DATA.products];
-                state.settings = { ...INITIAL_STORE_DATA.settings };
-                state.categories = [...INITIAL_STORE_DATA.categories];
-                state.cart = [];
+                console.warn('Local storage read error:', e);
             }
         }
 
-        function persistState() {
+        function persistLocalState() {
             try {
                 localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
                 localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
                 localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(state.categories));
+                localStorage.setItem(STORAGE_KEYS.GITHUB, JSON.stringify(state.github));
                 localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
             } catch (e) {
-                showToast('مساحة التخزين ممتلئة، يرجى تصدير ملف HTML أو تقليل عدد الصور.', 'error');
+                console.warn('Local storage write error:', e);
             }
         }
 
+        // =====================================================================
+        // جلب البيانات المنشورة من products.json لجميع الزوار تلقائياً
+        // =====================================================================
+        async function fetchRemoteCatalog() {
+            const loader = document.getElementById('loading-indicator');
+            if (state.products.length === 0) {
+                loader.classList.remove('hidden');
+            }
+
+            try {
+                // جلب ملف products.json من نفس المسار مع كسر الكاش (?t=...) ليظهر آخر تحديث فوراً
+                const response = await fetch(`./products.json?t=${Date.now()}`, {
+                    cache: 'no-store'
+                });
+
+                if (response.ok) {
+                    const remoteData = await response.json();
+                    if (remoteData && Array.isArray(remoteData.products)) {
+                        state.products = remoteData.products;
+                    }
+                    if (remoteData && Array.isArray(remoteData.categories) && remoteData.categories.length > 0) {
+                        state.categories = remoteData.categories;
+                    }
+                    if (remoteData && remoteData.publicSettings) {
+                        state.settings.currency = remoteData.publicSettings.currency || state.settings.currency;
+                        state.settings.whatsapp = remoteData.publicSettings.whatsapp !== undefined ? remoteData.publicSettings.whatsapp : state.settings.whatsapp;
+                    }
+                    persistLocalState();
+                    applySettingsToUI();
+                    renderCategories();
+                }
+            } catch (err) {
+                // في حال لم يتم إنشاء products.json بعد، يستمر المتجر بالعمل بهدوء
+            } finally {
+                loader.classList.add('hidden');
+                renderProducts();
+                updateCartUI();
+            }
+        }
+
+        // =====================================================================
+        // المزامنة والحفظ التلقائي إلى مستودع GitHub عبر REST API
+        // =====================================================================
+        function isGitHubConfigured() {
+            return Boolean(state.github.owner && state.github.repo && state.github.token);
+        }
+
+        // ترميز UTF-8 إلى Base64 لدعم النصوص العربية والصور في GitHub API
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary);
+        }
+
+        async function pushCatalogToGitHub(commitMessage = 'تحديث منتجات متجر هيلوكيتي') {
+            if (!isGitHubConfigured()) {
+                showToast('تم الحفظ محلياً. اربط مستودع GitHub من لوحة الإدارة ليظهر التحديث للجميع.', 'info');
+                return false;
+            }
+
+            const { owner, repo, branch, token } = state.github;
+            const filePath = 'products.json';
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath}`;
+
+            showToast('جاري نشر التحديث تلقائياً على GitHub...', 'info');
+
+            try {
+                // 1. التحقق من وجود ملف products.json مسبقاً للحصول على الـ SHA الخاص به
+                let existingSha = null;
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch || 'main')}&t=${Date.now()}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json'
+                    }
+                });
+
+                if (getRes.ok) {
+                    const fileInfo = await getRes.json();
+                    existingSha = fileInfo.sha;
+                } else if (getRes.status !== 404) {
+                    const errData = await getRes.json().catch(() => ({}));
+                    throw new Error(errData.message || `خطأ في الوصول للمستودع (${getRes.status})`);
+                }
+
+                // 2. تجهيز محتوى ملف products.json (بدون تضمين أي كلمات مرور أو توكن)
+                const catalogPayload = {
+                    updatedAt: new Date().toISOString(),
+                    publicSettings: {
+                        storeName: state.settings.storeName,
+                        currency: state.settings.currency,
+                        whatsapp: state.settings.whatsapp || ''
+                    },
+                    categories: state.categories,
+                    products: state.products
+                };
+
+                const contentBase64 = utf8ToBase64(JSON.stringify(catalogPayload, null, 2));
+
+                const putBody = {
+                    message: commitMessage,
+                    content: contentBase64,
+                    branch: branch || 'main'
+                };
+                if (existingSha) {
+                    putBody.sha = existingSha;
+                }
+
+                // 3. رفع الملف المحدث إلى مستودع GitHub
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(putBody)
+                });
+
+                if (!putRes.ok) {
+                    const putErr = await putRes.json().catch(() => ({}));
+                    throw new Error(putErr.message || `فشل النشر على GitHub (${putRes.status})`);
+                }
+
+                showToast('تم النشر التلقائي بنجاح! سيظهر التحديث لجميع الزوار خلال ثوانٍ.');
+                return true;
+
+            } catch (error) {
+                console.error('GitHub Sync Error:', error);
+                showToast(`تعذر النشر على GitHub: ${error.message}`, 'error');
+                return false;
+            }
+        }
+
+        async function saveAndTestGitHubConnection() {
+            const owner = document.getElementById('gh-owner').value.trim();
+            const repo = document.getElementById('gh-repo').value.trim();
+            const branch = document.getElementById('gh-branch').value.trim() || 'main';
+            const token = document.getElementById('gh-token').value.trim();
+
+            if (!owner || !repo || !token) {
+                showToast('يرجى إدخال اسم المستخدم، اسم المستودع، ورمز الـ Token', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('test-gh-btn');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>جاري اختبار الاتصال...</span>';
+
+            try {
+                const testUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+                const res = await fetch(testUrl, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json'
+                    }
+                });
+
+                if (!res.ok) {
+                    throw new Error('تأكد من صحة اسم المستخدم والمستودع وصلاحية الـ Token');
+                }
+
+                state.github = { owner, repo, branch, token };
+                persistLocalState();
+                applySettingsToUI();
+
+                // إنشاء أو تحديث ملف products.json فوراً للتأكد من صلاحية الكتابة
+                const synced = await pushCatalogToGitHub('ربط متجر هيلوكيتي وتفعيل النشر التلقائي');
+                if (synced) {
+                    showToast('تم ربط مستودع GitHub بنجاح وتفعيل النشر التلقائي!');
+                }
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+
+        async function syncToGitHubNow() {
+            await pushCatalogToGitHub('مزامنة يدوية لمنتجات متجر هيلوكيتي');
+        }
+
+        // تحديث واجهة المستخدم بالإعدادات
         function applySettingsToUI() {
             document.title = `${state.settings.storeName} | عالم الأناقة واللطافة`;
             document.getElementById('header-store-name').textContent = state.settings.storeName;
@@ -731,6 +962,25 @@
             document.getElementById('setting-currency').value = state.settings.currency;
             document.getElementById('setting-whatsapp').value = state.settings.whatsapp || '';
             document.getElementById('setting-admin-pass').value = state.settings.adminPassword || '1234';
+
+            // تعبئة حقول GitHub المحفوظة
+            document.getElementById('gh-owner').value = state.github.owner || '';
+            document.getElementById('gh-repo').value = state.github.repo || '';
+            document.getElementById('gh-branch').value = state.github.branch || 'main';
+            document.getElementById('gh-token').value = state.github.token || '';
+
+            // تحديث شارة حالة GitHub
+            const statusBadge = document.getElementById('github-status-badge');
+            const warningBanner = document.getElementById('github-warning-banner');
+            if (isGitHubConfigured()) {
+                statusBadge.textContent = 'متصل بـ GitHub (نشر تلقائي)';
+                statusBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-emerald-100 border border-emerald-300/40';
+                warningBanner.classList.add('hidden');
+            } else {
+                statusBadge.textContent = 'غير مربوط بـ GitHub';
+                statusBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white';
+                warningBanner.classList.remove('hidden');
+            }
 
             const footerBtnText = document.getElementById('footer-admin-btn-text');
             if (footerBtnText) {
@@ -784,7 +1034,7 @@
             }
         }
 
-        // عرض المنتجات
+        // عرض المنتجات للزوار
         function renderProducts() {
             const grid = document.getElementById('products-grid');
             const emptyState = document.getElementById('empty-state');
@@ -900,12 +1150,11 @@
         }
 
         // =====================================================================
-        // نظام حماية لوحة الإدارة (تسجيل الدخول بكلمة مرور من أسفل الموقع)
+        // نظام تسجيل الدخول للوحة الإدارة
         // =====================================================================
-
         function handleAdminEntryClick() {
             if (state.isAdminLoggedIn) {
-                openAdminModal('add');
+                openAdminModal(isGitHubConfigured() ? 'add' : 'github');
             } else {
                 document.getElementById('admin-login-modal').classList.remove('hidden');
                 document.getElementById('login-error-msg').classList.add('hidden');
@@ -929,7 +1178,7 @@
                 sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'true');
                 closeLoginModal();
                 applySettingsToUI();
-                openAdminModal('add');
+                openAdminModal(isGitHubConfigured() ? 'add' : 'github');
                 showToast('مرحباً بكِ في لوحة إدارة متجر هيلوكيتي');
             } else {
                 document.getElementById('login-error-msg').classList.remove('hidden');
@@ -943,10 +1192,6 @@
             applySettingsToUI();
             showToast('تم تسجيل الخروج من لوحة الإدارة');
         }
-
-        // =====================================================================
-        // وظائف لوحة الإدارة (رفع الصور، إضافة الأصناف، إدارة الأقسام)
-        // =====================================================================
 
         function openAdminModal(defaultTab = 'add') {
             if (!state.isAdminLoggedIn) return;
@@ -962,7 +1207,7 @@
         }
 
         function switchAdminTab(tabName) {
-            ['add', 'manage', 'categories', 'settings'].forEach(t => {
+            ['add', 'manage', 'categories', 'github'].forEach(t => {
                 document.getElementById(`admin-tab-${t}`).classList.add('hidden');
                 const btn = document.getElementById(`tab-btn-${t}`);
                 btn.classList.remove('border-kitty-600', 'text-kitty-700', 'font-extrabold');
@@ -978,7 +1223,7 @@
             if (tabName === 'categories') renderAdminCategoriesList();
         }
 
-        // رفع الصورة من الجهاز وضغطها عبر Canvas
+        // رفع الصورة من الجهاز وضغطها
         function handleImageUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -988,8 +1233,8 @@
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement('canvas');
-                    const MAX_WIDTH = 800;
-                    const MAX_HEIGHT = 800;
+                    const MAX_WIDTH = 720;
+                    const MAX_HEIGHT = 720;
                     let width = img.width;
                     let height = img.height;
 
@@ -1010,10 +1255,10 @@
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, width, height);
 
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
                     state.currentUploadedImageBase64 = compressedDataUrl;
                     showImagePreview(compressedDataUrl);
-                    showToast('تم رفع وتجهيز صورة الصنف بنجاح');
+                    showToast('تم تجهيز صورة الصنف بنجاح');
                 };
                 img.src = e.target.result;
             };
@@ -1039,7 +1284,8 @@
             document.getElementById('clear-img-btn').classList.add('hidden');
         }
 
-        function saveProduct(event) {
+        // حفظ الصنف ونشره تلقائياً إلى GitHub
+        async function saveProduct(event) {
             event.preventDefault();
             if (!state.isAdminLoggedIn) return;
             
@@ -1067,39 +1313,54 @@
                 return;
             }
 
-            if (editId) {
-                const index = state.products.findIndex(p => p.id === editId);
-                if (index !== -1) {
-                    state.products[index] = {
-                        ...state.products[index],
+            const saveBtn = document.getElementById('save-product-btn');
+            const origBtnHTML = saveBtn.innerHTML;
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<span>جاري الحفظ والنشر...</span>';
+
+            try {
+                let commitMsg = '';
+                if (editId) {
+                    const index = state.products.findIndex(p => p.id === editId);
+                    if (index !== -1) {
+                        state.products[index] = {
+                            ...state.products[index],
+                            name,
+                            price,
+                            category,
+                            description,
+                            image: state.currentUploadedImageBase64 || state.products[index].image
+                        };
+                        commitMsg = `تعديل صنف: ${name}`;
+                    }
+                } else {
+                    const newProduct = {
+                        id: 'kitty_prod_' + Date.now(),
                         name,
                         price,
                         category,
                         description,
-                        image: state.currentUploadedImageBase64 || state.products[index].image
+                        image: state.currentUploadedImageBase64,
+                        createdAt: Date.now()
                     };
-                    showToast('تم تحديث بيانات الصنف بنجاح');
+                    state.products.unshift(newProduct);
+                    commitMsg = `إضافة صنف جديد: ${name}`;
                 }
-            } else {
-                const newProduct = {
-                    id: 'kitty_prod_' + Date.now(),
-                    name,
-                    price,
-                    category,
-                    description,
-                    image: state.currentUploadedImageBase64,
-                    createdAt: Date.now()
-                };
-                state.products.unshift(newProduct);
-                showToast('تم نشر الصنف في متجر هيلوكيتي بنجاح!');
-            }
 
-            persistState();
-            resetProductForm();
-            renderCategories();
-            renderProducts();
-            renderAdminProductsList();
-            closeAdminModal();
+                persistLocalState();
+                renderCategories();
+                renderProducts();
+                renderAdminProductsList();
+
+                // المزامنة التلقائية مع GitHub ليظهر عند جميع الزوار
+                await pushCatalogToGitHub(commitMsg);
+
+                resetProductForm();
+                closeAdminModal();
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = origBtnHTML;
+            }
         }
 
         function editProduct(id) {
@@ -1130,15 +1391,18 @@
             }
         }
 
-        function deleteProduct(id) {
+        async function deleteProduct(id) {
+            const target = state.products.find(p => p.id === id);
             state.products = state.products.filter(p => p.id !== id);
             state.cart = state.cart.filter(item => item.productId !== id);
-            persistState();
+            
+            persistLocalState();
             renderCategories();
             renderProducts();
             renderAdminProductsList();
             updateCartUI();
-            showToast('تم حذف الصنف من المتجر');
+
+            await pushCatalogToGitHub(`حذف صنف: ${target ? target.name : id}`);
         }
 
         function resetProductForm() {
@@ -1183,8 +1447,8 @@
             `).join('');
         }
 
-        // إدارة الأقسام
-        function addNewCategoryFromTab(event) {
+        // إدارة الأقسام ومزامنتها
+        async function addNewCategoryFromTab(event) {
             event.preventDefault();
             const input = document.getElementById('new-category-name');
             const name = input.value.trim();
@@ -1192,22 +1456,22 @@
 
             if (!state.categories.includes(name)) {
                 state.categories.push(name);
-                persistState();
+                persistLocalState();
                 renderCategories();
                 renderAdminCategoriesList();
-                showToast(`تمت إضافة قسم "${name}" بنجاح`);
+                input.value = '';
+                await pushCatalogToGitHub(`إضافة قسم جديد: ${name}`);
             } else {
                 showToast('هذا القسم موجود بالفعل', 'error');
             }
-            input.value = '';
         }
 
-        function deleteCategory(catName) {
+        async function deleteCategory(catName) {
             state.categories = state.categories.filter(c => c !== catName);
-            persistState();
+            persistLocalState();
             renderCategories();
             renderAdminCategoriesList();
-            showToast(`تم حذف القسم "${catName}"`);
+            await pushCatalogToGitHub(`حذف قسم: ${catName}`);
         }
 
         function renderAdminCategoriesList() {
@@ -1224,7 +1488,7 @@
             }).join('');
         }
 
-        function saveStoreSettings() {
+        async function saveStoreSettings() {
             const newCurrency = document.getElementById('setting-currency').value;
             const newWhatsapp = document.getElementById('setting-whatsapp').value.trim();
             const newPass = document.getElementById('setting-admin-pass').value.trim();
@@ -1233,43 +1497,16 @@
             state.settings.whatsapp = newWhatsapp;
             if (newPass) state.settings.adminPassword = newPass;
 
-            persistState();
+            persistLocalState();
             applySettingsToUI();
             renderProducts();
             updateCartUI();
-            showToast('تم حفظ إعدادات متجر هيلوكيتي بنجاح');
-        }
-
-        // تصدير وحفظ ملف index.html كامل مدمج بالمنتجات والصور
-        function downloadStandaloneHTML() {
-            const currentData = {
-                settings: state.settings,
-                categories: state.categories,
-                products: state.products
-            };
-            
-            let docHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-            const dataRegex = /\/\*STORE_DATA_START\*\/[\s\S]*?\/\*STORE_DATA_END\*\//;
-            const replacement = `/*STORE_DATA_START*/${JSON.stringify(currentData)}/*STORE_DATA_END*/`;
-            
-            docHTML = docHTML.replace(dataRegex, replacement);
-
-            const blob = new Blob([docHTML], { type: 'text/html;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'index.html';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('تم تصدير وتنزيل ملف index.html الكامل بنجاح!');
+            await pushCatalogToGitHub('تحديث إعدادات المتجر');
         }
 
         // =====================================================================
         // حقيبة التسوق للزوار وإرسال الطلب عبر واتساب
         // =====================================================================
-
         function toggleCartDrawer(open) {
             const drawer = document.getElementById('cart-drawer');
             if (open) {
@@ -1287,7 +1524,7 @@
             } else {
                 state.cart.push({ productId, qty: 1 });
             }
-            persistState();
+            persistLocalState();
             updateCartUI();
             showToast('تمت إضافة الصنف إلى حقيبة التسوق');
         }
@@ -1300,7 +1537,7 @@
             if (item.qty <= 0) {
                 state.cart = state.cart.filter(i => i.productId !== productId);
             }
-            persistState();
+            persistLocalState();
             updateCartUI();
         }
 
@@ -1409,7 +1646,9 @@
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            const bgColor = type === 'error' ? 'bg-red-600' : 'bg-kitty-700';
+            let bgColor = 'bg-kitty-700';
+            if (type === 'error') bgColor = 'bg-red-600';
+            if (type === 'info') bgColor = 'bg-slate-800';
             
             toast.className = `${bgColor} text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-kawaii flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0`;
             toast.innerHTML = `<span>${escapeHTML(message)}</span>`;
@@ -1423,8 +1662,9 @@
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toast.remove(), 300);
-            }, 3000);
+            }, 3500);
         }
     </script>
 </body>
 </html>
+```
