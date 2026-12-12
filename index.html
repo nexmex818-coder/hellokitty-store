@@ -821,7 +821,7 @@
 
         function escapeJsString(str) {
             if (!str) return '';
-            return String(str).replace(/\/g, '\\').replace(/'/g, "\'");
+            return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         }
 
         function showToast(message, type = 'success') {
