@@ -1,1 +1,1718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر nonah | عالم الأناقة واللطافة</title>
+    <!-- خطوط Google العربية العصرية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        kitty: {
+                            50: '#fff1f6',
+                            100: '#ffe4ee',
+                            200: '#fecdd9',
+                            300: '#fda4ba',
+                            400: '#fb7194',
+                            500: '#f43f70',
+                            600: '#e11d6b',
+                            700: '#be1258',
+                            800: '#9f124c',
+                            900: '#881344',
+                            950: '#4c0521',
+                        }
+                    },
+                    boxShadow: {
+                        'kawaii': '0 10px 30px -5px rgba(244, 63, 112, 0.14)',
+                        'kawaii-hover': '0 18px 38px -6px rgba(225, 29, 107, 0.24)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fff8fb;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(8deg); }
+        }
+        .floating-dot {
+            animation: floatParticle 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col relative overflow-x-hidden">
 
+    <!-- خلفية زخرفية خفيفة -->
+    <div id="floating-particles" class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-45"></div>
+
+    <!-- =====================================================================
+         شريط التنقل العلوي (Header)
+    ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-kitty-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            
+            <!-- الشعار واسم المتجر -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-kitty-500 to-kitty-600 text-white flex items-center justify-center shadow-kawaii shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                </div>
+                <!-- شعار واسم متجر nonah -->
+                <div>
+                    <h1 id="header-store-name" class="text-xl sm:text-2xl font-extrabold bg-gradient-to-l from-kitty-700 to-kitty-500 bg-clip-text text-transparent tracking-tight">
+                        متجر nonah
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-kitty-600/80 font-medium hidden sm:block">لمسات وردية ساحرة لكل يوم</p>
+                </div>
+            </div>
+
+            <!-- شريط البحث السريع (سطح المكتب) -->
+            <div class="hidden md:flex flex-1 max-w-md mx-4">
+                <div class="relative w-full">
+                    <input type="text" id="search-input-desktop" oninput="handleSearch(this.value)" placeholder="ابحثي في متجر nonah..." 
+                        class="w-full bg-kitty-50/90 border border-kitty-200 focus:border-kitty-400 focus:bg-white rounded-full py-2.5 pr-11 pl-4 text-sm text-slate-700 placeholder-kitty-400 transition-all outline-none shadow-sm">
+                    <svg class="w-4 h-4 text-kitty-400 absolute right-4 top-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- أزرار السلة ولوحة الإدارة -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- زر سلة المشتريات -->
+                <button type="button" onclick="openCartDrawer()" class="relative bg-kitty-50 hover:bg-kitty-100 text-kitty-700 border border-kitty-200 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-kitty-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span class="hidden sm:inline">السلة</span>
+                    <span id="cart-badge" class="bg-kitty-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+
+                <!-- زر لوحة الإدارة -->
+                <button type="button" onclick="handleAdminAccess()" class="bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                    <span>الإدارة</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- شريط البحث للجوال -->
+        <div class="md:hidden px-4 pb-3">
+            <div class="relative w-full">
+                <input type="text" id="search-input-mobile" oninput="handleSearch(this.value)" placeholder="ابحثي في متجر nonah..." 
+                    class="w-full bg-kitty-50/90 border border-kitty-200 focus:border-kitty-400 focus:bg-white rounded-full py-2 pr-10 pl-4 text-xs text-slate-700 placeholder-kitty-400 outline-none">
+                <svg class="w-4 h-4 text-kitty-400 absolute right-3.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         المحتوى الرئيسي (Main Content)
+    ===================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 relative z-10">
+        
+        <!-- البانر الترحيبي -->
+        <section class="relative bg-gradient-to-l from-kitty-100 via-kitty-50 to-white border border-kitty-200/80 rounded-[2rem] p-6 sm:p-10 mb-8 overflow-hidden shadow-kawaii">
+            <div class="absolute -left-10 -bottom-10 w-52 h-52 bg-kitty-200/40 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute right-1/3 -top-12 w-40 h-40 bg-kitty-300/25 rounded-full blur-2xl pointer-events-none"></div>
+
+            <!-- محتوى البانر الترحيبي -->
+            <div class="relative z-10 max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-md border border-kitty-200 text-kitty-700 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-kitty-500 animate-ping"></span>
+                    <span>أهلاً بكِ في عالم متجر nonah الساحر</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-kitty-950 mb-3 leading-snug">
+                    تألقي بأجمل المختارات العصرية واللمسات الفريدة
+                </h2>
+                <p class="text-xs sm:text-base text-kitty-800/80 leading-relaxed">
+                    تصفحي تشكيلة متجددة من المنتجات المختارة بعناية، واطلبيها بكل سهولة بضغطة زر واحدة.
+                </p>
+            </div>
+        </section>
+
+        <!-- شريط الأقسام والفرز -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <!-- أزرار الأقسام -->
+            <div id="categories-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+            <!-- عدد المنتجات والترتيب -->
+            <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                <span id="products-count" class="text-xs font-bold text-kitty-700 bg-kitty-100/80 px-3 py-1.5 rounded-full">0 منتج</span>
+                <select id="sort-select" onchange="handleSort(this.value)" class="bg-white border border-kitty-200 text-kitty-900 text-xs font-bold rounded-full px-3.5 py-2 outline-none focus:border-kitty-400 cursor-pointer">
+                    <option value="newest">الأحدث أولاً</option>
+                    <option value="price-asc">السعر: من الأقل للأعلى</option>
+                    <option value="price-desc">السعر: من الأعلى للأقل</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- شبكة عرض المنتجات -->
+        <section id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6"></section>
+
+        <!-- حالة عدم وجود منتجات -->
+        <div id="empty-state" class="hidden bg-white/90 border border-kitty-100 rounded-[2rem] p-10 sm:p-14 text-center my-8 shadow-kawaii">
+            <div class="w-16 h-16 bg-kitty-100 text-kitty-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                </svg>
+            </div>
+            <h3 id="empty-state-title" class="text-lg sm:text-xl font-extrabold text-kitty-950 mb-2">متجر nonah جاهز لإضافة منتجاتك الأولى</h3>
+            <p id="empty-state-subtitle" class="text-sm text-kitty-700/75 max-w-md mx-auto leading-relaxed">
+                لا توجد أصناف معروضة حالياً. ترقبي إضافة أجمل منتجات متجر nonah قريباً!
+            </p>
+            <button type="button" id="empty-reset-btn" onclick="resetFilters()" class="hidden mt-5 bg-kitty-100 hover:bg-kitty-200 text-kitty-800 px-5 py-2.5 rounded-full text-xs font-bold transition-all">
+                عرض جميع المنتجات
+            </button>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         التذييل (Footer)
+    ===================================================================== -->
+    <footer class="bg-white border-t border-kitty-100 mt-16 py-8 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-kitty-800/70">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-kitty-400"></span>
+                <span id="footer-store-name" class="font-extrabold text-kitty-900">متجر nonah</span>
+                <span>— جميع الحقوق محفوظة &copy; 2026</span>
+            </div>
+            <p class="text-xs text-kitty-600/75">صُمم بكل حب وأناقة لتجربة تسوق مميزة</p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         نافذة تسجيل دخول الإدارة (Admin Login Modal)
+    ===================================================================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="fixed inset-0 bg-kitty-950/50 backdrop-blur-sm" onclick="closeAdminLoginModal()"></div>
+        <div class="bg-white rounded-[2rem] max-w-sm w-full p-6 sm:p-7 relative z-10 shadow-2xl border border-kitty-100">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-extrabold text-kitty-950">دخول لوحة الإدارة</h3>
+                <button type="button" onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-kitty-600 text-2xl leading-none">&times;</button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4 leading-relaxed">أدخلي كلمة مرور الإدارة لإضافة المنتجات أو تعديل إعدادات المتجر (الافتراضية: 1234).</p>
+            <form onsubmit="verifyAdminLogin(event)" class="space-y-4">
+                <input type="password" id="admin-password-input" required placeholder="كلمة المرور..." 
+                    class="w-full border border-kitty-200 rounded-2xl px-4 py-3 text-sm focus:border-kitty-500 focus:ring-2 focus:ring-kitty-100 outline-none">
+                <button type="submit" class="w-full bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-bold py-3 rounded-2xl text-sm shadow-kawaii transition-all">
+                    دخول للوحة التحكم
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         لوحة تحكم الإدارة المتكاملة (Admin Dashboard Modal)
+    ===================================================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-5">
+        <div class="fixed inset-0 bg-kitty-950/60 backdrop-blur-sm" onclick="closeAdminModal()"></div>
+        <div class="bg-white rounded-[2rem] max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden relative z-10 shadow-2xl border border-kitty-100">
+            
+            <!-- رأس لوحة التحكم -->
+            <div class="bg-gradient-to-l from-kitty-700 via-kitty-600 to-kitty-500 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-base sm:text-lg font-extrabold">لوحة إدارة متجر nonah</h2>
+                            <span id="github-status-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white">
+                                غير مربوط بـ GitHub
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-kitty-100">إضافة الأصناف ورفع الصور (حتى 5 صور لكل صنف) ومزامنتها تلقائياً للجميع</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="logoutAdmin()" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full font-bold transition-all">خروج</button>
+                    <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xl leading-none">&times;</button>
+                </div>
+            </div>
+
+            <!-- تبويبات لوحة الإدارة -->
+            <div class="bg-kitty-50/70 border-b border-kitty-100 px-6 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+                <button type="button" onclick="switchAdminTab('add')" id="tab-btn-add" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-extrabold transition-all bg-kitty-600 text-white">
+                    + إضافة / تعديل صنف
+                </button>
+                <button type="button" onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-extrabold transition-all text-kitty-800 hover:bg-kitty-100">
+                    إدارة الأصناف (<span id="admin-items-count">0</span>)
+                </button>
+                <button type="button" onclick="switchAdminTab('categories')" id="tab-btn-categories" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-extrabold transition-all text-kitty-800 hover:bg-kitty-100">
+                    الأقسام
+                </button>
+                <button type="button" onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-extrabold transition-all text-kitty-800 hover:bg-kitty-100">
+                    الإعدادات والربط السحابي
+                </button>
+            </div>
+
+            <!-- محتوى التبويبات -->
+            <div class="p-6 overflow-y-auto flex-1 space-y-6">
+                
+                <!-- تبويب 1: إضافة أو تعديل منتج -->
+                <div id="admin-tab-add" class="admin-tab-content">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 id="form-tab-title" class="text-base sm:text-lg font-extrabold text-kitty-950">+ إضافة صنف جديد</h3>
+                        <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs font-bold text-red-600 bg-red-50 px-3 py-1.5 rounded-full hover:bg-red-100">
+                            إلغاء التعديل
+                        </button>
+                    </div>
+
+                    <form id="product-form" onsubmit="saveProduct(event)" class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                        <input type="hidden" id="edit-product-id" value="">
+
+                        <!-- تفاصيل المنتج -->
+                        <div class="md:col-span-7 space-y-4">
+                            <div>
+                                <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">اسم الصنف <span class="text-kitty-600">*</span></label>
+                                <input type="text" id="prod-name" required placeholder="مثال: حقيبة nonah الوردية الفاخرة" 
+                                    class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm focus:border-kitty-500 focus:ring-2 focus:ring-kitty-100 outline-none">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">السعر (<span id="form-currency-label">ر.س</span>) <span class="text-kitty-600">*</span></label>
+                                    <input type="number" id="prod-price" step="0.01" min="0" required placeholder="0.00" 
+                                        class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm focus:border-kitty-500 focus:ring-2 focus:ring-kitty-100 outline-none">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">القسم <span class="text-kitty-600">*</span></label>
+                                    <select id="prod-category-select" onchange="handleCategorySelectChange(this.value)" 
+                                        class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm bg-white focus:border-kitty-500 outline-none">
+                                    </select>
+                                    <input type="text" id="prod-new-category-input" placeholder="اكتبي اسم القسم الجديد..." 
+                                        class="hidden mt-2 w-full border border-kitty-300 rounded-2xl px-4 py-2 text-xs focus:border-kitty-500 outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">وصف الصنف</label>
+                                <textarea id="prod-desc" rows="4" placeholder="اكتبي وصفاً جذاباً يوضح مميزات المنتج وخامته وأبعاده..." 
+                                    class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm focus:border-kitty-500 focus:ring-2 focus:ring-kitty-100 outline-none"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- رفع حتى 5 صور للصنف من الجهاز -->
+                        <div class="md:col-span-5 flex flex-col justify-between bg-kitty-50/60 p-4 rounded-3xl border border-kitty-200/80">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label class="block text-xs sm:text-sm font-bold text-kitty-950">صور الصنف (حتى 5 صور) <span class="text-kitty-600">*</span></label>
+                                    <span id="images-count-badge" class="text-[11px] font-extrabold bg-white text-kitty-700 border border-kitty-200 px-2.5 py-0.5 rounded-full">0 / 5 صور</span>
+                                </div>
+                                
+                                <div class="relative w-full h-44 bg-white border-2 border-dashed border-kitty-300 rounded-2xl overflow-hidden flex flex-col items-center justify-center mb-3">
+                                    <img id="image-preview" src="" alt="معاينة الصورة" class="hidden w-full h-full object-cover">
+                                    <div id="image-placeholder" class="text-center p-4">
+                                        <svg class="w-10 h-10 text-kitty-300 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        </svg>
+                                        <p class="text-xs text-kitty-700 font-bold">ارفعي حتى 5 صور للصنف من جهازك</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">تُقلب الصور تلقائياً في بطاقة المنتج ويتم ضغطها تلقائياً</p>
+                                    </div>
+                                    <button type="button" id="clear-img-btn" onclick="clearProductImages()" class="hidden absolute top-2 left-2 bg-red-500 text-white px-2.5 py-1 rounded-full text-xs font-bold shadow hover:bg-red-600">
+                                        إزالة الكل
+                                    </button>
+                                </div>
+
+                                <!-- شريط مصغرات الصور المرفوعة (الحد الأقصى 5 صور) -->
+                                <div id="product-images-thumbnails" class="grid grid-cols-5 gap-2 mb-3"></div>
+
+                                <label class="w-full flex items-center justify-center gap-2 bg-white hover:bg-kitty-100/70 text-kitty-700 border border-kitty-300 font-bold text-xs py-3 px-4 rounded-2xl cursor-pointer transition-all shadow-sm">
+                                    <svg class="w-4 h-4 text-kitty-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                                    </svg>
+                                    <span>اختيار صورة أو أكثر من الجهاز (حد أقصى 5)</span>
+                                    <input type="file" id="prod-image-file" accept="image/*" multiple class="hidden" onchange="handleImageUpload(event)">
+                                </label>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-kitty-200/70 flex items-center gap-2">
+                                <button type="submit" id="save-product-btn" class="w-full bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-extrabold py-3 px-4 rounded-2xl text-xs sm:text-sm shadow-kawaii transition-all flex items-center justify-center gap-2">
+                                    <span>حفظ الصنف ونشره الآن</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- تبويب 2: قائمة المنتجات الحالية -->
+                <div id="admin-tab-products" class="admin-tab-content hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-base font-extrabold text-kitty-950">الأصناف المعروضة في المتجر</h3>
+                        <button type="button" onclick="syncToGitHubNow()" class="text-xs bg-kitty-100 hover:bg-kitty-200 text-kitty-800 font-bold px-3.5 py-1.5 rounded-full transition-all">
+                            مزامنة يدوية الآن
+                        </button>
+                    </div>
+                    <div id="admin-products-list" class="bg-white border border-kitty-100 rounded-2xl divide-y divide-kitty-100 overflow-hidden"></div>
+                </div>
+
+                <!-- تبويب 3: إدارة الأقسام -->
+                <div id="admin-tab-categories" class="admin-tab-content hidden space-y-4">
+                    <h3 class="text-base font-extrabold text-kitty-950">إدارة أقسام المتجر</h3>
+                    <form onsubmit="addNewCategory(event)" class="flex gap-2 max-w-md">
+                        <input type="text" id="new-category-name" required placeholder="اسم القسم الجديد..." 
+                            class="flex-1 border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm outline-none focus:border-kitty-500">
+                        <button type="submit" class="bg-kitty-600 hover:bg-kitty-700 text-white font-bold px-5 py-2.5 rounded-2xl text-xs sm:text-sm transition-all">
+                            + إضافة
+                        </button>
+                    </form>
+                    <div id="admin-categories-list" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- تبويب 4: الإعدادات والربط التلقائي بـ GitHub -->
+                <div id="admin-tab-settings" class="admin-tab-content hidden space-y-6">
+                    <!-- إعدادات المتجر الأساسية -->
+                    <form onsubmit="saveStoreSettings(event)" class="bg-kitty-50/50 border border-kitty-100 rounded-3xl p-5 space-y-4">
+                        <h3 class="text-base font-extrabold text-kitty-950">إعدادات المتجر الأساسية</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-kitty-900 mb-1">اسم المتجر</label>
+                                <input type="text" id="set-store-name" required class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm bg-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-kitty-900 mb-1">العملة</label>
+                                <input type="text" id="set-currency" required class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm bg-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-kitty-900 mb-1">رقم الواتساب لاستقبال الطلبات (مع رمز الدولة)</label>
+                                <input type="text" id="set-whatsapp" placeholder="مثال: 966500000000" class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm bg-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-kitty-900 mb-1">كلمة مرور الإدارة الجديدة</label>
+                                <input type="text" id="set-admin-pass" required class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm bg-white outline-none">
+                            </div>
+                        </div>
+                        <button type="submit" class="bg-kitty-600 hover:bg-kitty-700 text-white font-bold px-5 py-2.5 rounded-2xl text-xs sm:text-sm transition-all">
+                            حفظ الإعدادات
+                        </button>
+                    </form>
+
+                    <!-- الربط السحابي مع GitHub للنشر التلقائي لجميع الزوار -->
+                    <div class="bg-white border border-kitty-200 rounded-3xl p-5 space-y-4">
+                        <div>
+                            <h3 class="text-base font-extrabold text-kitty-950">الربط التلقائي مع GitHub (لظهور التعديلات لجميع الزوار)</h3>
+                            <p class="text-xs text-slate-500 mt-1">عند ربط مستودع GitHub الخاص بالمتجر، سيتم تحديث ملف <code class="bg-kitty-50 px-1.5 py-0.5 rounded text-kitty-700">products.json</code> تلقائياً عند إضافة أو تعديل أي منتج.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-kitty-900 mb-1">اسم المستخدم في GitHub (Owner)</label>
+                                <input type="text" id="gh-owner" placeholder="username" class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-kitty-900 mb-1">اسم المستودع (Repository)</label>
+                                <input type="text" id="gh-repo" placeholder="nonah-store" class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-kitty-900 mb-1">اسم الفرع (Branch)</label>
+                                <input type="text" id="gh-branch" value="main" placeholder="main" class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-kitty-900 mb-1">رمز الوصول الشخصي (Personal Access Token)</label>
+                                <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx" class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm outline-none">
+                            </div>
+                        </div>
+                        <button type="button" id="test-gh-btn" onclick="saveAndTestGitHubConnection()" class="bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-bold px-5 py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm transition-all">
+                            حفظ واختبار الاتصال بـ GitHub
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         نافذة عرض تفاصيل المنتج وتقليب الصور بحجم أكبر (Product Detail Modal)
+    ===================================================================== -->
+    <div id="product-detail-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="fixed inset-0 bg-kitty-950/50 backdrop-blur-sm transition-opacity" onclick="closeProductDetailModal()"></div>
+        <div class="bg-white rounded-[2rem] max-w-2xl w-full overflow-hidden relative z-10 shadow-2xl border border-kitty-100 grid grid-cols-1 md:grid-cols-2">
+            <div class="relative aspect-square md:aspect-auto md:min-h-[340px] bg-kitty-50 flex items-center justify-center overflow-hidden">
+                <img id="detail-main-image" src="" alt="" class="w-full h-full object-cover transition-all duration-300">
+                <button type="button" onclick="stepDetailImage(-1)" id="detail-prev-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-kitty-700 font-extrabold shadow flex items-center justify-center">
+                    &#8250;
+                </button>
+                <button type="button" onclick="stepDetailImage(1)" id="detail-next-btn" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-kitty-700 font-extrabold shadow flex items-center justify-center">
+                    &#8249;
+                </button>
+            </div>
+            <div class="p-6 flex flex-col justify-between space-y-4">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span id="detail-category" class="bg-kitty-100 text-kitty-800 text-xs font-extrabold px-3 py-1 rounded-full"></span>
+                        <button type="button" onclick="closeProductDetailModal()" class="text-slate-400 hover:text-kitty-600 text-xl font-bold leading-none">&times;</button>
+                    </div>
+                    <h3 id="detail-name" class="text-xl font-extrabold text-kitty-950 mb-2"></h3>
+                    <p id="detail-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4"></p>
+                    <div id="detail-thumbs" class="flex items-center gap-2 flex-wrap"></div>
+                </div>
+                <div class="pt-4 border-t border-kitty-100 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] text-kitty-500 font-bold block">السعر</span>
+                        <span id="detail-price" class="text-xl font-extrabold text-kitty-600"></span>
+                    </div>
+                    <button type="button" id="detail-add-cart-btn" class="bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-bold px-5 py-3 rounded-full text-xs sm:text-sm shadow-kawaii transition-all">
+                        + أضف للسلة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         قائمة سلة المشتريات الجانبية (Cart Drawer)
+    ===================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div class="fixed inset-0 bg-kitty-950/45 backdrop-blur-sm" onclick="closeCartDrawer()"></div>
+        <div class="fixed inset-y-0 left-0 max-w-md w-full bg-white shadow-2xl z-10 flex flex-col border-r border-kitty-100">
+            <div class="p-5 border-b border-kitty-100 flex items-center justify-between bg-kitty-50/60">
+                <h3 class="text-lg font-extrabold text-kitty-950">سلة المشتريات</h3>
+                <button type="button" onclick="closeCartDrawer()" class="text-slate-400 hover:text-kitty-600 text-2xl leading-none">&times;</button>
+            </div>
+
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+            <div class="p-5 border-t border-kitty-100 bg-kitty-50/40 space-y-4">
+                <div class="flex items-center justify-between text-base font-extrabold text-kitty-950">
+                    <span>الإجمالي:</span>
+                    <span id="cart-total-price" class="text-kitty-600 text-xl">0 ر.س</span>
+                </div>
+                <button type="button" onclick="checkoutViaWhatsApp()" class="w-full bg-gradient-to-l from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                    <span>إتمام الطلب عبر واتساب</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         المنطق البرمجي المتكامل والمزامنة التلقائية مع GitHub API
+    ===================================================================== -->
+    <script>
+        const DEFAULT_CATEGORIES = ["إكسسوارات", "حقائب", "ملابس", "هدايا"];
+        const DEFAULT_SETTINGS = {
+            storeName: "متجر nonah",
+            currency: "ر.س",
+            whatsapp: "",
+            adminPassword: "1234"
+        };
+
+        const MAX_PRODUCT_IMAGES = 5;
+
+        const STORAGE_KEYS = {
+            PRODUCTS: 'nonah_store_products_v1',
+            SETTINGS: 'nonah_store_settings_v1',
+            CATEGORIES: 'nonah_store_categories_v1',
+            CART: 'nonah_store_cart_v1',
+            GITHUB: 'nonah_store_github_config_v1',
+            ADMIN_SESSION: 'nonah_admin_session_v1'
+        };
+
+        let state = {
+            products: [],
+            categories: [...DEFAULT_CATEGORIES],
+            settings: { ...DEFAULT_SETTINGS },
+            github: {
+                owner: '',
+                repo: '',
+                branch: 'main',
+                token: ''
+            },
+            cart: [],
+            selectedCategory: 'الكل',
+            searchQuery: '',
+            sortBy: 'newest',
+            uploadedImages: [],
+            activePreviewImageIdx: 0,
+            cardSlideIndices: {},
+            cardAutoSlideTimer: null,
+            detailProductId: null,
+            detailImageIdx: 0,
+            isAdminLoggedIn: false
+        };
+
+        // تهيئة المتجر عند الفتح
+        window.addEventListener('DOMContentLoaded', async () => {
+            initFloatingParticles();
+            loadLocalState();
+            applySettingsToUI();
+            renderCategories();
+            updateCartUI();
+            
+            // جلب أحدث البيانات من ملف products.json المنشور في المستودع لجميع الزوار
+            await fetchRemoteCatalog();
+            startCardAutoSlideshow();
+        });
+
+        function initFloatingParticles() {
+            const container = document.getElementById('floating-particles');
+            if (!container) return;
+            const shapes = ['w-4 h-4 bg-kitty-200', 'w-6 h-6 bg-kitty-300/60', 'w-3 h-3 bg-kitty-400/50'];
+            let html = '';
+            for (let i = 0; i < 14; i++) {
+                const top = Math.floor(Math.random() * 90);
+                const left = Math.floor(Math.random() * 95);
+                const delay = (Math.random() * 5).toFixed(1);
+                const shape = shapes[i % shapes.length];
+                html += `<div class="floating-dot absolute rounded-full ${shape}" style="top:${top}%; left:${left}%; animation-delay:${delay}s;"></div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function loadLocalState() {
+            try {
+                const savedProds = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+                const savedCats = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
+                const savedSets = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+                const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+                const savedGh = localStorage.getItem(STORAGE_KEYS.GITHUB);
+                const savedAdmin = sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION);
+
+                if (savedProds) state.products = JSON.parse(savedProds);
+                if (savedCats) state.categories = JSON.parse(savedCats);
+                if (savedSets) state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSets) };
+                if (savedCart) state.cart = JSON.parse(savedCart);
+                if (savedGh) state.github = { ...state.github, ...JSON.parse(savedGh) };
+                if (savedAdmin === 'true') state.isAdminLoggedIn = true;
+            } catch (e) {
+                console.warn('Error loading local storage:', e);
+            }
+        }
+
+        function persistLocalState() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+                localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(state.categories));
+                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
+                localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+                localStorage.setItem(STORAGE_KEYS.GITHUB, JSON.stringify(state.github));
+            } catch (e) {
+                showToast('مساحة التخزين المحلية ممتلئة، يفضل الربط بـ GitHub', 'error');
+            }
+        }
+
+        // جلب الكتالوج المنشور (products.json) للزوار
+        async function fetchRemoteCatalog() {
+            try {
+                const res = await fetch(`./products.json?t=${Date.now()}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data.products)) {
+                        state.products = data.products;
+                    }
+                    if (Array.isArray(data.categories) && data.categories.length > 0) {
+                        state.categories = data.categories;
+                    }
+                    if (data.publicSettings) {
+                        state.settings.storeName = data.publicSettings.storeName || state.settings.storeName;
+                        state.settings.currency = data.publicSettings.currency || state.settings.currency;
+                        state.settings.whatsapp = data.publicSettings.whatsapp || state.settings.whatsapp;
+                    }
+                    persistLocalState();
+                    applySettingsToUI();
+                    renderCategories();
+                }
+            } catch (e) {
+                // العمل بالبيانات المحلية في حال عدم وجود ملف products.json بعد
+            } finally {
+                renderProducts();
+                updateCartUI();
+            }
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binString = '';
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binString += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binString);
+        }
+
+        // رفع الكتالوج تلقائياً إلى مستودع GitHub
+        async function pushCatalogToGitHub(commitMessage = 'تحديث منتجات متجر nonah') {
+            const { owner, repo, branch, token } = state.github;
+            if (!owner || !repo || !token) {
+                return false;
+            }
+
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/products.json`;
+
+            try {
+                // 1. التحقق من وجود الملف مسبقاً للحصول على sha
+                let existingSha = null;
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch || 'main')}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json'
+                    }
+                });
+                if (getRes.ok) {
+                    const existingFile = await getRes.json();
+                    existingSha = existingFile.sha;
+                }
+
+                // 2. تجهيز محتوى ملف products.json (بدون تضمين أي كلمات مرور أو توكن)
+                const catalogPayload = {
+                    updatedAt: new Date().toISOString(),
+                    publicSettings: {
+                        storeName: state.settings.storeName,
+                        currency: state.settings.currency,
+                        whatsapp: state.settings.whatsapp || ''
+                    },
+                    categories: state.categories,
+                    products: state.products
+                };
+
+                const contentBase64 = utf8ToBase64(JSON.stringify(catalogPayload, null, 2));
+
+                const putBody = {
+                    message: commitMessage,
+                    content: contentBase64,
+                    branch: branch || 'main'
+                };
+                if (existingSha) {
+                    putBody.sha = existingSha;
+                }
+
+                // 3. رفع الملف المحدث إلى مستودع GitHub
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(putBody)
+                });
+
+                if (!putRes.ok) {
+                    const putErr = await putRes.json().catch(() => ({}));
+                    throw new Error(putErr.message || `فشل النشر على GitHub (${putRes.status})`);
+                }
+
+                showToast('تم النشر التلقائي بنجاح! سيظهر التحديث لجميع الزوار خلال ثوانٍ.');
+                return true;
+
+            } catch (error) {
+                console.error('GitHub Sync Error:', error);
+                showToast(`تعذر النشر على GitHub: ${error.message}`, 'error');
+                return false;
+            }
+        }
+
+        async function saveAndTestGitHubConnection() {
+            const owner = document.getElementById('gh-owner').value.trim();
+            const repo = document.getElementById('gh-repo').value.trim();
+            const branch = document.getElementById('gh-branch').value.trim() || 'main';
+            const token = document.getElementById('gh-token').value.trim();
+
+            if (!owner || !repo || !token) {
+                showToast('يرجى إدخال اسم المستخدم، اسم المستودع، ورمز الـ Token', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('test-gh-btn');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>جاري اختبار الاتصال...</span>';
+
+            try {
+                const testUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+                const res = await fetch(testUrl, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json'
+                    }
+                });
+
+                if (!res.ok) {
+                    throw new Error('تأكد من صحة اسم المستخدم والمستودع وصلاحية الـ Token');
+                }
+
+                state.github = { owner, repo, branch, token };
+                persistLocalState();
+                applySettingsToUI();
+
+                // إنشاء أو تحديث ملف products.json فوراً للتأكد من صلاحية الكتابة
+                const synced = await pushCatalogToGitHub('ربط متجر nonah وتفعيل النشر التلقائي');
+                if (synced) {
+                    showToast('تم ربط مستودع GitHub بنجاح وتفعيل النشر التلقائي!');
+                }
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+
+        async function syncToGitHubNow() {
+            await pushCatalogToGitHub('مزامنة يدوية لمنتجات متجر nonah');
+        }
+
+        // تحديث واجهة المستخدم بالإعدادات
+        function applySettingsToUI() {
+            const storeTitle = state.settings.storeName || DEFAULT_SETTINGS.storeName;
+            document.title = `${storeTitle} | عالم الأناقة واللطافة`;
+            document.getElementById('header-store-name').textContent = storeTitle;
+            document.getElementById('footer-store-name').textContent = storeTitle;
+            document.getElementById('form-currency-label').textContent = state.settings.currency;
+
+            // تعبئة حقول الإعدادات
+            document.getElementById('set-store-name').value = storeTitle;
+            document.getElementById('set-currency').value = state.settings.currency;
+            document.getElementById('set-whatsapp').value = state.settings.whatsapp || '';
+            document.getElementById('set-admin-pass').value = state.settings.adminPassword;
+
+            document.getElementById('gh-owner').value = state.github.owner || '';
+            document.getElementById('gh-repo').value = state.github.repo || '';
+            document.getElementById('gh-branch').value = state.github.branch || 'main';
+            document.getElementById('gh-token').value = state.github.token || '';
+
+            const ghBadge = document.getElementById('github-status-badge');
+            if (state.github.owner && state.github.repo && state.github.token) {
+                ghBadge.textContent = 'متصل بـ GitHub';
+                ghBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-white border border-emerald-200/40';
+            } else {
+                ghBadge.textContent = 'غير مربوط بـ GitHub';
+                ghBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white';
+            }
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[m]);
+        }
+
+        function escapeJsString(str) {
+            if (!str) return '';
+            return String(str).replace(/\/g, '\\').replace(/'/g, "\'");
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-red-600' : (type === 'info' ? 'bg-kitty-700' : 'bg-kitty-900');
+            toast.className = `${bg} text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-xl transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        // إدارة الأقسام والبحث والفرز
+        function renderCategories() {
+            const bar = document.getElementById('categories-bar');
+            const allCats = ['الكل', ...state.categories];
+            bar.innerHTML = allCats.map(cat => {
+                const active = state.selectedCategory === cat;
+                return `
+                    <button type="button" onclick="selectCategory('${escapeJsString(cat)}')" 
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+                            active 
+                            ? 'bg-gradient-to-l from-kitty-600 to-kitty-500 text-white shadow-sm' 
+                            : 'bg-white text-kitty-800 border border-kitty-200 hover:bg-kitty-50'
+                        }">
+                        ${escapeHTML(cat)}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            state.selectedCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            state.searchQuery = val;
+            const dInput = document.getElementById('search-input-desktop');
+            const mInput = document.getElementById('search-input-mobile');
+            if (dInput && dInput.value !== val) dInput.value = val;
+            if (mInput && mInput.value !== val) mInput.value = val;
+            renderProducts();
+        }
+
+        function handleSort(val) {
+            state.sortBy = val;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            state.selectedCategory = 'الكل';
+            handleSearch('');
+            renderCategories();
+            renderProducts();
+        }
+
+        function updateCategoryDropdown() {
+            const select = document.getElementById('prod-category-select');
+            select.innerHTML = state.categories.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('') +
+                `<option value="__NEW__">+ إضافة قسم جديد...</option>`;
+        }
+
+        function handleCategorySelectChange(val) {
+            const newInput = document.getElementById('prod-new-category-input');
+            if (val === '__NEW__') {
+                newInput.classList.remove('hidden');
+                newInput.required = true;
+                newInput.focus();
+            } else {
+                newInput.classList.add('hidden');
+                newInput.required = false;
+            }
+        }
+
+        // استخراج مصفوفة الصور المتوافقة مع المنتجات القديمة والجديدة (بحد أقصى 5 صور)
+        function getProductImages(product) {
+            if (!product) return [];
+            if (Array.isArray(product.images) && product.images.length > 0) {
+                return product.images.slice(0, MAX_PRODUCT_IMAGES);
+            }
+            if (product.image) {
+                return [product.image];
+            }
+            return [];
+        }
+
+        // تقليب الصور تلقائياً داخل بطاقات المنتجات الحية
+        function startCardAutoSlideshow() {
+            if (state.cardAutoSlideTimer) {
+                clearInterval(state.cardAutoSlideTimer);
+            }
+            state.cardAutoSlideTimer = setInterval(() => {
+                state.products.forEach(product => {
+                    const imgs = getProductImages(product);
+                    if (imgs.length > 1) {
+                        const currentIdx = state.cardSlideIndices[product.id] || 0;
+                        const nextIdx = (currentIdx + 1) % imgs.length;
+                        state.cardSlideIndices[product.id] = nextIdx;
+                        updateCardSlideDOM(product.id, imgs, nextIdx);
+                    }
+                });
+            }, 2600);
+        }
+
+        function updateCardSlideDOM(productId, imgs, idx) {
+            const imgEl = document.getElementById(`card-img-${productId}`);
+            if (imgEl && imgs[idx]) {
+                imgEl.style.opacity = '0.35';
+                setTimeout(() => {
+                    if (imgEl) {
+                        imgEl.src = imgs[idx];
+                        imgEl.style.opacity = '1';
+                    }
+                }, 120);
+            }
+
+            const dotsWrap = document.getElementById(`card-dots-${productId}`);
+            if (dotsWrap) {
+                Array.from(dotsWrap.children).forEach((dot, dIdx) => {
+                    dot.className = dIdx === idx
+                        ? 'w-4 h-1.5 rounded-full bg-kitty-600 transition-all duration-300'
+                        : 'w-1.5 h-1.5 rounded-full bg-white/80 hover:bg-white transition-all duration-300';
+                });
+            }
+        }
+
+        function stepCardImage(event, productId, delta) {
+            if (event) event.stopPropagation();
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+            const imgs = getProductImages(product);
+            if (imgs.length <= 1) return;
+
+            const currentIdx = state.cardSlideIndices[productId] || 0;
+            const nextIdx = (currentIdx + delta + imgs.length) % imgs.length;
+            state.cardSlideIndices[productId] = nextIdx;
+            updateCardSlideDOM(productId, imgs, nextIdx);
+        }
+
+        function setCardImage(event, productId, idx) {
+            if (event) event.stopPropagation();
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+            const imgs = getProductImages(product);
+            if (!imgs[idx]) return;
+            state.cardSlideIndices[productId] = idx;
+            updateCardSlideDOM(productId, imgs, idx);
+        }
+
+        // نافذة عرض تفاصيل المنتج وتقليب الصور بحجم أكبر
+        function openProductDetailModal(productId, startIdx = 0) {
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+            const imgs = getProductImages(product);
+            const fallbackImg = "https://placehold.co/600x450/ffe4ee/e11d6b?text=nonah+Store";
+            const safeImgs = imgs.length > 0 ? imgs : [fallbackImg];
+
+            state.detailProductId = productId;
+            const currentCardIdx = state.cardSlideIndices[productId] || startIdx || 0;
+            state.detailImageIdx = Math.min(currentCardIdx, safeImgs.length - 1);
+
+            document.getElementById('detail-category').textContent = product.category || 'عام';
+            document.getElementById('detail-name').textContent = product.name;
+            document.getElementById('detail-desc').textContent = product.description || 'قطعة أنيقة ومميزة من تشكيلة متجر nonah.';
+            document.getElementById('detail-price').textContent = `${Number(product.price).toLocaleString()} ${state.settings.currency}`;
+
+            const addBtn = document.getElementById('detail-add-cart-btn');
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closeProductDetailModal();
+            };
+
+            const prevBtn = document.getElementById('detail-prev-btn');
+            const nextBtn = document.getElementById('detail-next-btn');
+            if (safeImgs.length > 1) {
+                prevBtn.classList.remove('hidden');
+                nextBtn.classList.remove('hidden');
+            } else {
+                prevBtn.classList.add('hidden');
+                nextBtn.classList.add('hidden');
+            }
+
+            renderDetailModalImages(safeImgs);
+            document.getElementById('product-detail-modal').classList.remove('hidden');
+        }
+
+        function renderDetailModalImages(imgs) {
+            const mainImg = document.getElementById('detail-main-image');
+            const thumbsEl = document.getElementById('detail-thumbs');
+            const idx = state.detailImageIdx % imgs.length;
+
+            mainImg.src = imgs[idx];
+            if (imgs.length <= 1) {
+                thumbsEl.innerHTML = '';
+                return;
+            }
+
+            thumbsEl.innerHTML = imgs.map((src, i) => `
+                <button type="button" onclick="selectDetailThumb(${i})" 
+                    class="w-12 h-12 rounded-xl overflow-hidden border-2 transition-all ${i === idx ? 'border-kitty-600 scale-105' : 'border-kitty-100 opacity-75 hover:opacity-100'}">
+                    <img src="${src}" class="w-full h-full object-cover">
+                </button>
+            `).join('');
+        }
+
+        function selectDetailThumb(i) {
+            const product = state.products.find(p => p.id === state.detailProductId);
+            if (!product) return;
+            const imgs = getProductImages(product);
+            if (!imgs[i]) return;
+            state.detailImageIdx = i;
+            renderDetailModalImages(imgs);
+        }
+
+        function stepDetailImage(delta) {
+            const product = state.products.find(p => p.id === state.detailProductId);
+            if (!product) return;
+            const imgs = getProductImages(product);
+            if (imgs.length <= 1) return;
+            state.detailImageIdx = (state.detailImageIdx + delta + imgs.length) % imgs.length;
+            renderDetailModalImages(imgs);
+        }
+
+        function closeProductDetailModal() {
+            document.getElementById('product-detail-modal').classList.add('hidden');
+            state.detailProductId = null;
+        }
+
+        // عرض المنتجات للزوار مع بطاقات حية تقلب الصور تلقائياً ويدوياً
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const emptyTitle = document.getElementById('empty-state-title');
+            const emptySub = document.getElementById('empty-state-subtitle');
+            const emptyResetBtn = document.getElementById('empty-reset-btn');
+            const countLabel = document.getElementById('products-count');
+
+            let filtered = state.products.filter(p => {
+                const matchesCat = state.selectedCategory === 'الكل' || p.category === state.selectedCategory;
+                const q = state.searchQuery.trim().toLowerCase();
+                const matchesSearch = !q || 
+                    p.name.toLowerCase().includes(q) || 
+                    (p.description && p.description.toLowerCase().includes(q)) ||
+                    (p.category && p.category.toLowerCase().includes(q));
+                return matchesCat && matchesSearch;
+            });
+
+            if (state.sortBy === 'price-asc') {
+                filtered.sort((a, b) => Number(a.price) - Number(b.price));
+            } else if (state.sortBy === 'price-desc') {
+                filtered.sort((a, b) => Number(b.price) - Number(a.price));
+            } else {
+                filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            }
+
+            countLabel.textContent = `${filtered.length} منتج`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                
+                if (state.products.length === 0) {
+                    emptyTitle.textContent = 'متجر nonah جاهز لإضافة منتجاتك الأولى';
+                    emptySub.textContent = 'لا توجد أصناف معروضة حالياً. ترقبي إضافة أجمل منتجات متجر nonah قريباً!';
+                    emptyResetBtn.classList.add('hidden');
+                } else {
+                    emptyTitle.textContent = 'لا توجد منتجات مطابقة لبحثك';
+                    emptySub.textContent = 'جربي اختيار قسم آخر أو مسح كلمة البحث لعرض جميع المنتجات المتوفرة.';
+                    emptyResetBtn.classList.remove('hidden');
+                }
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            const fallbackImg = "https://placehold.co/600x450/ffe4ee/e11d6b?text=nonah+Store";
+
+            grid.innerHTML = filtered.map(product => {
+                const imgs = getProductImages(product);
+                const activeIdx = (state.cardSlideIndices[product.id] || 0) % Math.max(imgs.length, 1);
+                const currentSrc = imgs[activeIdx] || fallbackImg;
+                const hasMultiple = imgs.length > 1;
+
+                return `
+                <div class="bg-white rounded-[1.75rem] border border-kitty-100 overflow-hidden shadow-kawaii hover:shadow-kawaii-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col group">
+                    <div onclick="openProductDetailModal('${escapeJsString(product.id)}')" class="relative aspect-[4/3] bg-kitty-50 overflow-hidden cursor-pointer select-none">
+                        <img id="card-img-${escapeHTML(product.id)}"
+                             src="${currentSrc}" 
+                             onerror="this.src='${fallbackImg}'"
+                             alt="${escapeHTML(product.name)}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-kitty-700 border border-kitty-100 text-xs font-extrabold px-3.5 py-1 rounded-full shadow-sm z-10">
+                            ${escapeHTML(product.category || 'عام')}
+                        </span>
+
+                        ${hasMultiple ? `
+                        <span class="absolute top-3 left-3 bg-kitty-950/65 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full z-10">
+                            ${imgs.length} صور
+                        </span>
+                        <button type="button" onclick="stepCardImage(event, '${escapeJsString(product.id)}', -1)" title="الصورة السابقة"
+                            class="flex opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-kitty-700 font-extrabold items-center justify-center shadow z-10">
+                            &#8250;
+                        </button>
+                        <button type="button" onclick="stepCardImage(event, '${escapeJsString(product.id)}', 1)" title="الصورة التالية"
+                            class="flex opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-kitty-700 font-extrabold items-center justify-center shadow z-10">
+                            &#8249;
+                        </button>
+                        <div id="card-dots-${escapeHTML(product.id)}" class="absolute bottom-2.5 inset-x-0 flex items-center justify-center gap-1.5 z-10">
+                            ${imgs.map((_, i) => `
+                                <button type="button" onclick="setCardImage(event, '${escapeJsString(product.id)}', ${i})" aria-label="صورة ${i + 1}"
+                                    class="${i === activeIdx ? 'w-4 h-1.5 rounded-full bg-kitty-600 transition-all duration-300' : 'w-1.5 h-1.5 rounded-full bg-white/80 hover:bg-white transition-all duration-300'}"></button>
+                            `).join('')}
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div onclick="openProductDetailModal('${escapeJsString(product.id)}')" class="cursor-pointer">
+                            <h3 class="font-extrabold text-kitty-950 text-base sm:text-lg mb-1.5 line-clamp-1" title="${escapeHTML(product.name)}">
+                                ${escapeHTML(product.name)}
+                            </h3>
+                            <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 mb-4 leading-relaxed">
+                                ${escapeHTML(product.description || 'قطعة أنيقة ومميزة من تشكيلة متجر nonah.')}
+                            </p>
+                        </div>
+
+                        <div class="pt-3.5 border-t border-kitty-50 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] text-kitty-500 font-bold block">السعر</span>
+                                <span class="text-lg sm:text-xl font-extrabold text-kitty-600">
+                                    ${Number(product.price).toLocaleString()} <span class="text-xs font-bold">${escapeHTML(state.settings.currency)}</span>
+                                </span>
+                            </div>
+
+                            <button type="button" onclick="addToCart('${escapeJsString(product.id)}')" 
+                                class="bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 active:scale-95 shadow-sm">
+                                <span>+ أضف للسلة</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        // =================================================================
+        // بوابة الإدارة والصلاحيات
+        // =================================================================
+        function handleAdminAccess() {
+            if (state.isAdminLoggedIn) {
+                openAdminModal();
+            } else {
+                document.getElementById('admin-password-input').value = '';
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+            }
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function verifyAdminLogin(event) {
+            event.preventDefault();
+            const pass = document.getElementById('admin-password-input').value;
+            if (pass === state.settings.adminPassword) {
+                state.isAdminLoggedIn = true;
+                sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'true');
+                closeAdminLoginModal();
+                openAdminModal();
+                showToast('أهلاً بكِ في لوحة إدارة متجر nonah');
+            } else {
+                showToast('كلمة المرور غير صحيحة', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            state.isAdminLoggedIn = false;
+            sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+            closeAdminModal();
+            showToast('تم تسجيل الخروج من لوحة الإدارة');
+        }
+
+        function openAdminModal(defaultTab = 'add') {
+            if (!state.isAdminLoggedIn) return;
+            document.getElementById('admin-modal').classList.remove('hidden');
+            updateCategoryDropdown();
+            switchAdminTab(defaultTab);
+            renderAdminProductsList();
+            renderAdminCategoriesList();
+            renderUploadedImagesUI();
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-kitty-600', 'text-white');
+                btn.classList.add('text-kitty-800', 'hover:bg-kitty-100');
+            });
+
+            document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.add('bg-kitty-600', 'text-white');
+            activeBtn.classList.remove('text-kitty-800', 'hover:bg-kitty-100');
+        }
+
+        // ضغط صورة واحدة وتحويلها إلى DataURL
+        function compressImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const MAX_WIDTH = 700;
+                        const MAX_HEIGHT = 700;
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > height) {
+                            if (width > MAX_WIDTH) {
+                                height *= MAX_WIDTH / width;
+                                width = MAX_WIDTH;
+                            }
+                        } else {
+                            if (height > MAX_HEIGHT) {
+                                width *= MAX_HEIGHT / height;
+                                height = MAX_HEIGHT;
+                            }
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.75));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // رفع حتى 5 صور للصنف من الجهاز وضغطها
+        async function handleImageUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            const remainingSlots = MAX_PRODUCT_IMAGES - state.uploadedImages.length;
+            if (remainingSlots <= 0) {
+                showToast(`الحد الأقصى هو ${MAX_PRODUCT_IMAGES} صور لكل صنف`, 'error');
+                event.target.value = '';
+                return;
+            }
+
+            const filesToProcess = files.slice(0, remainingSlots);
+            if (files.length > remainingSlots) {
+                showToast(`تم اختيار أول ${remainingSlots} صور فقط (الحد الأقصى ${MAX_PRODUCT_IMAGES} صور)`, 'info');
+            }
+
+            try {
+                for (const file of filesToProcess) {
+                    const compressedDataUrl = await compressImageFile(file);
+                    state.uploadedImages.push(compressedDataUrl);
+                }
+                state.activePreviewImageIdx = state.uploadedImages.length - 1;
+                renderUploadedImagesUI();
+                showToast(`تم تجهيز صور الصنف (${state.uploadedImages.length}/${MAX_PRODUCT_IMAGES})`);
+            } catch (err) {
+                showToast('حدث خطأ أثناء معالجة الصورة', 'error');
+            } finally {
+                event.target.value = '';
+            }
+        }
+
+        function renderUploadedImagesUI() {
+            const preview = document.getElementById('image-preview');
+            const placeholder = document.getElementById('image-placeholder');
+            const clearBtn = document.getElementById('clear-img-btn');
+            const thumbsContainer = document.getElementById('product-images-thumbnails');
+            const countBadge = document.getElementById('images-count-badge');
+
+            const count = state.uploadedImages.length;
+            countBadge.textContent = `${count} / ${MAX_PRODUCT_IMAGES} صور`;
+
+            if (count === 0) {
+                preview.classList.add('hidden');
+                preview.src = '';
+                placeholder.classList.remove('hidden');
+                clearBtn.classList.add('hidden');
+                thumbsContainer.innerHTML = '';
+                return;
+            }
+
+            if (state.activePreviewImageIdx >= count) {
+                state.activePreviewImageIdx = count - 1;
+            }
+
+            preview.src = state.uploadedImages[state.activePreviewImageIdx];
+            preview.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            clearBtn.classList.remove('hidden');
+
+            thumbsContainer.innerHTML = state.uploadedImages.map((src, idx) => `
+                <div class="relative aspect-square rounded-xl overflow-hidden border-2 ${idx === state.activePreviewImageIdx ? 'border-kitty-600' : 'border-kitty-200'} bg-white group">
+                    <img src="${src}" onclick="selectUploadedPreview(${idx})" class="w-full h-full object-cover cursor-pointer">
+                    <button type="button" onclick="removeUploadedImage(${idx})" title="حذف هذه الصورة"
+                        class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-red-600/90 text-white text-[11px] font-bold flex items-center justify-center leading-none hover:bg-red-700">
+                        &times;
+                    </button>
+                    <span class="absolute bottom-0.5 right-0.5 bg-black/55 text-white text-[9px] font-bold px-1.5 rounded">${idx + 1}</span>
+                </div>
+            `).join('');
+        }
+
+        function selectUploadedPreview(idx) {
+            if (!state.uploadedImages[idx]) return;
+            state.activePreviewImageIdx = idx;
+            renderUploadedImagesUI();
+        }
+
+        function removeUploadedImage(idx) {
+            state.uploadedImages.splice(idx, 1);
+            renderUploadedImagesUI();
+        }
+
+        function clearProductImages() {
+            state.uploadedImages = [];
+            state.activePreviewImageIdx = 0;
+            document.getElementById('prod-image-file').value = '';
+            renderUploadedImagesUI();
+        }
+
+        // حفظ الصنف (حتى 5 صور) ونشره تلقائياً إلى GitHub
+        async function saveProduct(event) {
+            event.preventDefault();
+            if (!state.isAdminLoggedIn) return;
+            
+            const editId = document.getElementById('edit-product-id').value;
+            const name = document.getElementById('prod-name').value.trim();
+            const price = parseFloat(document.getElementById('prod-price').value);
+            const selectCat = document.getElementById('prod-category-select').value;
+            const newCatInput = document.getElementById('prod-new-category-input').value.trim();
+            const description = document.getElementById('prod-desc').value.trim();
+
+            if (!name || isNaN(price) || price < 0) {
+                showToast('يرجى إدخال اسم وسعر صحيح للصنف', 'error');
+                return;
+            }
+
+            let category = selectCat;
+            if (selectCat === '__NEW__') {
+                if (!newCatInput) {
+                    showToast('يرجى كتابة اسم القسم الجديد', 'error');
+                    return;
+                }
+                category = newCatInput;
+                if (!state.categories.includes(category)) {
+                    state.categories.push(category);
+                }
+            }
+
+            const finalImages = state.uploadedImages.slice(0, MAX_PRODUCT_IMAGES);
+            if (finalImages.length === 0) {
+                showToast('يرجى رفع صورة واحدة على الأقل للصنف من جهازك', 'error');
+                return;
+            }
+
+            const saveBtn = document.getElementById('save-product-btn');
+            const origBtnHTML = saveBtn.innerHTML;
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<span>جاري الحفظ والنشر...</span>';
+
+            try {
+                let commitMsg = '';
+                if (editId) {
+                    const index = state.products.findIndex(p => p.id === editId);
+                    if (index !== -1) {
+                        state.products[index] = {
+                            ...state.products[index],
+                            name,
+                            price,
+                            category,
+                            description,
+                            images: finalImages,
+                            image: finalImages[0] || ''
+                        };
+                        state.cardSlideIndices[editId] = 0;
+                        commitMsg = `تعديل صنف: ${name}`;
+                    }
+                } else {
+                    const newId = 'nonah_prod_' + Date.now();
+                    const newProduct = {
+                        id: newId,
+                        name,
+                        price,
+                        category,
+                        description,
+                        images: finalImages,
+                        image: finalImages[0] || '',
+                        createdAt: Date.now()
+                    };
+                    state.products.unshift(newProduct);
+                    state.cardSlideIndices[newId] = 0;
+                    commitMsg = `إضافة صنف جديد: ${name}`;
+                }
+
+                persistLocalState();
+                renderCategories();
+                renderProducts();
+                renderAdminProductsList();
+
+                // المزامنة التلقائية مع GitHub ليظهر عند جميع الزوار
+                const synced = await pushCatalogToGitHub(commitMsg);
+                if (!synced) {
+                    showToast(editId ? 'تم حفظ التعديلات محلياً في المتجر' : 'تمت إضافة الصنف محلياً في المتجر');
+                }
+
+                resetProductForm();
+                closeAdminModal();
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = origBtnHTML;
+            }
+        }
+
+        function editProduct(id) {
+            const product = state.products.find(p => p.id === id);
+            if (!product) return;
+
+            switchAdminTab('add');
+            document.getElementById('form-tab-title').textContent = 'تعديل الصنف';
+            document.getElementById('edit-product-id').value = product.id;
+            document.getElementById('prod-name').value = product.name;
+            document.getElementById('prod-price').value = product.price;
+            
+            if (!state.categories.includes(product.category)) {
+                state.categories.push(product.category);
+                updateCategoryDropdown();
+            }
+            document.getElementById('prod-category-select').value = product.category;
+            document.getElementById('prod-new-category-input').classList.add('hidden');
+            
+            document.getElementById('prod-desc').value = product.description || '';
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+            state.uploadedImages = getProductImages(product);
+            state.activePreviewImageIdx = 0;
+            renderUploadedImagesUI();
+        }
+
+        async function deleteProduct(id) {
+            const target = state.products.find(p => p.id === id);
+            state.products = state.products.filter(p => p.id !== id);
+            state.cart = state.cart.filter(item => item.productId !== id);
+            delete state.cardSlideIndices[id];
+            
+            persistLocalState();
+            renderCategories();
+            renderProducts();
+            renderAdminProductsList();
+            updateCartUI();
+
+            const synced = await pushCatalogToGitHub(`حذف صنف: ${target ? target.name : id}`);
+            if (!synced) {
+                showToast('تم حذف الصنف بنجاح');
+            }
+        }
+
+        function resetProductForm() {
+            document.getElementById('product-form').reset();
+            document.getElementById('edit-product-id').value = '';
+            document.getElementById('form-tab-title').textContent = '+ إضافة صنف جديد';
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+            document.getElementById('prod-new-category-input').classList.add('hidden');
+            clearProductImages();
+        }
+
+        function renderAdminProductsList() {
+            const container = document.getElementById('admin-products-list');
+            document.getElementById('admin-items-count').textContent = state.products.length;
+
+            if (state.products.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-xs sm:text-sm text-slate-500">لا توجد أصناف مضافة حتى الآن.</div>`;
+                return;
+            }
+
+            container.innerHTML = state.products.map(p => {
+                const imgs = getProductImages(p);
+                const thumbSrc = imgs[0] || "https://placehold.co/120x120/ffe4ee/e11d6b?text=nonah";
+                return `
+                <div class="p-3.5 flex items-center justify-between gap-4 hover:bg-kitty-50/40 transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${thumbSrc}" class="w-12 h-12 rounded-2xl object-cover border border-kitty-200 shrink-0">
+                        <div class="min-w-0">
+                            <h4 class="font-extrabold text-sm text-kitty-950 truncate">${escapeHTML(p.name)}</h4>
+                            <div class="flex items-center gap-2 text-xs text-slate-500 mt-0.5 flex-wrap">
+                                <span class="bg-kitty-100/70 text-kitty-800 px-2.5 py-0.5 rounded-full font-semibold">${escapeHTML(p.category)}</span>
+                                <span class="font-extrabold text-kitty-600">${Number(p.price).toLocaleString()} ${escapeHTML(state.settings.currency)}</span>
+                                <span class="text-[11px] text-kitty-700 font-bold">(${imgs.length} ${imgs.length === 1 ? 'صورة' : 'صور'})</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="editProduct('${escapeJsString(p.id)}')" class="px-3 py-1.5 text-xs font-bold text-kitty-700 bg-kitty-100 hover:bg-kitty-200 rounded-full transition-colors">
+                            تعديل
+                        </button>
+                        <button type="button" onclick="deleteProduct('${escapeJsString(p.id)}')" class="px-3 py-1.5 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 rounded-full transition-colors">
+                            حذف
+                        </button>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        // إدارة الأقسام في لوحة التحكم
+        function renderAdminCategoriesList() {
+            const container = document.getElementById('admin-categories-list');
+            container.innerHTML = state.categories.map(cat => `
+                <div class="bg-kitty-50 border border-kitty-200 px-3.5 py-1.5 rounded-full flex items-center gap-2 text-xs font-bold text-kitty-900">
+                    <span>${escapeHTML(cat)}</span>
+                    <button type="button" onclick="deleteCategory('${escapeJsString(cat)}')" class="text-red-500 hover:text-red-700 font-extrabold">&times;</button>
+                </div>
+            `).join('');
+        }
+
+        async function addNewCategory(event) {
+            event.preventDefault();
+            const input = document.getElementById('new-category-name');
+            const name = input.value.trim();
+            if (!name) return;
+            if (state.categories.includes(name)) {
+                showToast('هذا القسم موجود مسبقاً', 'error');
+                return;
+            }
+            state.categories.push(name);
+            input.value = '';
+            persistLocalState();
+            renderCategories();
+            renderAdminCategoriesList();
+            updateCategoryDropdown();
+            await pushCatalogToGitHub(`إضافة قسم: ${name}`);
+            showToast('تمت إضافة القسم بنجاح');
+        }
+
+        async function deleteCategory(catName) {
+            state.categories = state.categories.filter(c => c !== catName);
+            if (state.selectedCategory === catName) state.selectedCategory = 'الكل';
+            persistLocalState();
+            renderCategories();
+            renderAdminCategoriesList();
+            updateCategoryDropdown();
+            await pushCatalogToGitHub(`حذف قسم: ${catName}`);
+            showToast('تم حذف القسم');
+        }
+
+        async function saveStoreSettings(event) {
+            event.preventDefault();
+            state.settings.storeName = document.getElementById('set-store-name').value.trim() || DEFAULT_SETTINGS.storeName;
+            state.settings.currency = document.getElementById('set-currency').value.trim() || DEFAULT_SETTINGS.currency;
+            state.settings.whatsapp = document.getElementById('set-whatsapp').value.trim();
+            state.settings.adminPassword = document.getElementById('set-admin-pass').value.trim() || '1234';
+
+            persistLocalState();
+            applySettingsToUI();
+            renderProducts();
+            updateCartUI();
+            await pushCatalogToGitHub('تحديث إعدادات متجر nonah');
+            showToast('تم حفظ الإعدادات بنجاح');
+        }
+
+        // =================================================================
+        // سلة المشتريات والطلب عبر واتساب
+        // =================================================================
+        function openCartDrawer() {
+            document.getElementById('cart-drawer').classList.remove('hidden');
+            updateCartUI();
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+        }
+
+        function addToCart(productId) {
+            const existing = state.cart.find(i => i.productId === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ productId, qty: 1 });
+            }
+            persistLocalState();
+            updateCartUI();
+            showToast('تمت إضافة المنتج إلى السلة');
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = state.cart.find(i => i.productId === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                state.cart = state.cart.filter(i => i.productId !== productId);
+            }
+            persistLocalState();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+
+            // تنظيف العناصر المحذوفة من المتجر تلقائياً
+            state.cart = state.cart.filter(item => state.products.some(p => p.id === item.productId));
+
+            const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalItems;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-xs sm:text-sm text-slate-400">سلة المشتريات فارغة حالياً.</div>`;
+                totalEl.textContent = `0 ${state.settings.currency}`;
+                return;
+            }
+
+            let totalAmount = 0;
+            container.innerHTML = state.cart.map(item => {
+                const product = state.products.find(p => p.id === item.productId);
+                if (!product) return '';
+                const itemTotal = product.price * item.qty;
+                totalAmount += itemTotal;
+                const imgs = getProductImages(product);
+                const thumbSrc = imgs[0] || "https://placehold.co/120x120/ffe4ee/e11d6b?text=nonah";
+
+                return `
+                    <div class="flex items-center gap-3.5 bg-kitty-50/40 p-3 rounded-2xl border border-kitty-100">
+                        <img src="${thumbSrc}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-white border border-kitty-100">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-extrabold text-xs sm:text-sm text-kitty-950 truncate">${escapeHTML(product.name)}</h4>
+                            <span class="text-xs font-bold text-kitty-600 block mt-0.5">${Number(product.price).toLocaleString()} ${escapeHTML(state.settings.currency)}</span>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button type="button" onclick="updateCartQty('${escapeJsString(product.id)}', -1)" class="w-6 h-6 rounded-full bg-white border border-kitty-200 text-kitty-700 font-bold text-xs flex items-center justify-center hover:bg-kitty-100">-</button>
+                                <span class="text-xs font-extrabold px-1">${item.qty}</span>
+                                <button type="button" onclick="updateCartQty('${escapeJsString(product.id)}', 1)" class="w-6 h-6 rounded-full bg-white border border-kitty-200 text-kitty-700 font-bold text-xs flex items-center justify-center hover:bg-kitty-100">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = `${totalAmount.toLocaleString()} ${state.settings.currency}`;
+        }
+
+        function checkoutViaWhatsApp() {
+            if (state.cart.length === 0) {
+                showToast('السلة فارغة! أضيفي منتجات أولاً', 'error');
+                return;
+            }
+
+            let lines = [`مرحباً *${state.settings.storeName}*، أرغب بطلب المنتجات التالية:\n`];
+            let total = 0;
+
+            state.cart.forEach((item, idx) => {
+                const p = state.products.find(prod => prod.id === item.productId);
+                if (p) {
+                    const sub = p.price * item.qty;
+                    total += sub;
+                    lines.push(`${idx + 1}. ${p.name} (الكمية: ${item.qty}) — ${sub.toLocaleString()} ${state.settings.currency}`);
+                }
+            });
+
+            lines.push(`\n*الإجمالي:* ${total.toLocaleString()} ${state.settings.currency}`);
+            const message = encodeURIComponent(lines.join('\n'));
+            const phone = (state.settings.whatsapp || '').replace(/[^0-9]/g, '');
+
+            const waUrl = phone ? `https://wa.me/${phone}?text=${message}` : `https://wa.me/?text=${message}`;
+            window.open(waUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
