@@ -602,13 +602,7 @@
 
                 if (savedProds) state.products = JSON.parse(savedProds);
                 if (savedCats) state.categories = JSON.parse(savedCats);
-                if (savedSets) {
-                    const parsedSets = JSON.parse(savedSets);
-                    if (parsedSets.storeName && parsedSets.storeName.includes('هيلو كيتي')) {
-                        parsedSets.storeName = DEFAULT_SETTINGS.storeName;
-                    }
-                    state.settings = { ...DEFAULT_SETTINGS, ...parsedSets };
-                }
+                if (savedSets) state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSets) };
                 if (savedCart) state.cart = JSON.parse(savedCart);
                 if (savedGh) state.github = { ...state.github, ...JSON.parse(savedGh) };
                 if (savedAdmin === 'true') state.isAdminLoggedIn = true;
@@ -642,12 +636,7 @@
                         state.categories = data.categories;
                     }
                     if (data.publicSettings) {
-                        // الإبقاء على اسم المتجر (متجر nonah) وعدم استبداله بالاسم القديم إن وجد في ملف json
-                        if (data.publicSettings.storeName && !data.publicSettings.storeName.includes('هيلو كيتي')) {
-                            state.settings.storeName = data.publicSettings.storeName;
-                        } else {
-                            state.settings.storeName = DEFAULT_SETTINGS.storeName;
-                        }
+                        state.settings.storeName = data.publicSettings.storeName || state.settings.storeName;
                         state.settings.currency = data.publicSettings.currency || state.settings.currency;
                         state.settings.whatsapp = data.publicSettings.whatsapp || state.settings.whatsapp;
                     }
