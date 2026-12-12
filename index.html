@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,7 +8,7 @@
     <!-- خطوط Google العربية العصرية -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -19,32 +20,78 @@
                     },
                     colors: {
                         kitty: {
-                            50: '#fff1f6',
+                            50: '#fff5f8',
                             100: '#ffe4ee',
                             200: '#fecdd9',
                             300: '#fda4ba',
-                            400: '#fb7194',
-                            500: '#f43f70',
-                            600: '#e11d6b',
-                            700: '#be1258',
-                            800: '#9f124c',
-                            900: '#881344',
-                            950: '#4c0521',
+                            400: '#fb7196',
+                            500: '#f43f73',
+                            600: '#e11d58',
+                            700: '#be1246',
+                            800: '#9f123d',
+                            900: '#881337',
+                            950: '#4c0519',
                         }
                     },
                     boxShadow: {
-                        'kawaii': '0 10px 30px -5px rgba(244, 63, 112, 0.14)',
-                        'kawaii-hover': '0 18px 38px -6px rgba(225, 29, 107, 0.24)',
+                        'kawaii': '0 10px 30px -5px rgba(244, 63, 115, 0.14)',
+                        'kawaii-hover': '0 18px 40px -8px rgba(244, 63, 115, 0.24)',
                     }
                 }
             }
         }
     </script>
     <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #fff8fb;
+        /* خلفية البانر الحي المتدرج */
+        .live-hero-bg {
+            background: linear-gradient(-45deg, #ffe4ee, #ffd1e3, #fff0f6, #ffc2da);
+            background-size: 400% 400%;
+            animation: gradientFlow 11s ease infinite;
         }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* حركة العناصر العائمة في البانر الحي */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110%) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            15% { opacity: 0.75; }
+            85% { opacity: 0.75; }
+            100% {
+                transform: translateY(-130%) rotate(25deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        .floating-charm {
+            position: absolute;
+            bottom: -20px;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+        }
+
+        /* شريط تمرير ناعم */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff5f8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fda4ba;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f43f73;
+        }
+
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -52,70 +99,51 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        @keyframes floatParticle {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-14px) rotate(8deg); }
-        }
-        .floating-dot {
-            animation: floatParticle 6s ease-in-out infinite;
-        }
     </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col relative overflow-x-hidden">
-
-    <!-- خلفية زخرفية خفيفة -->
-    <div id="floating-particles" class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-45"></div>
+<body class="bg-kitty-50/60 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-kitty-200 selection:text-kitty-950">
 
     <!-- =====================================================================
          شريط التنقل العلوي (Header)
     ===================================================================== -->
-    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-kitty-100 shadow-sm">
+    <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-kitty-100 shadow-2xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-            
-            <!-- الشعار واسم المتجر -->
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-kitty-500 to-kitty-600 text-white flex items-center justify-center shadow-kawaii shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            <!-- شعار واسم متجر nonah -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-kitty-400 to-kitty-600 flex items-center justify-center text-white shadow-kawaii shrink-0">
+                    <!-- أيقونة فيونكة هيلوكيتي -->
+                    <svg class="w-7 h-7" viewBox="0 0 64 44" fill="currentColor">
+                        <path d="M23 15C15 5 3 6 3 22s12 17 20 7c2 3 6 5 9 5s7-2 9-5c8 10 20 9 20-7S49 5 41 15c-2-3-6-5-9-5s-7 2-9 5z"/>
+                        <circle cx="32" cy="22" r="7" fill="#fff0f6"/>
                     </svg>
                 </div>
-                <!-- شعار واسم متجر nonah -->
                 <div>
-                    <h1 id="header-store-name" class="text-xl sm:text-2xl font-extrabold bg-gradient-to-l from-kitty-700 to-kitty-500 bg-clip-text text-transparent tracking-tight">
+                    <h1 id="header-store-name" class="text-xl sm:text-2xl font-black bg-gradient-to-l from-kitty-700 to-kitty-500 bg-clip-text text-transparent tracking-tight">
                         متجر nonah
                     </h1>
-                    <p class="text-[11px] sm:text-xs text-kitty-600/80 font-medium hidden sm:block">لمسات وردية ساحرة لكل يوم</p>
+                    <p class="text-[11px] sm:text-xs text-kitty-600/85 font-semibold hidden sm:block">لمسات وردية ساحرة لكل يوم</p>
                 </div>
             </div>
 
             <!-- شريط البحث السريع (سطح المكتب) -->
             <div class="hidden md:flex flex-1 max-w-md mx-4">
                 <div class="relative w-full">
-                    <input type="text" id="search-input-desktop" oninput="handleSearch(this.value)" placeholder="ابحثي في متجر nonah..." 
-                        class="w-full bg-kitty-50/90 border border-kitty-200 focus:border-kitty-400 focus:bg-white rounded-full py-2.5 pr-11 pl-4 text-sm text-slate-700 placeholder-kitty-400 transition-all outline-none shadow-sm">
+                    <input type="text" id="search-input-desktop" oninput="handleSearch(this.value)" placeholder="ابحثي في متجر nonah..."
+                        class="w-full bg-kitty-50/90 border border-kitty-200 focus:border-kitty-400 focus:bg-white rounded-full py-2.5 pr-11 pl-4 text-sm text-slate-700 placeholder-kitty-400 transition-all outline-none shadow-2xs">
                     <svg class="w-4 h-4 text-kitty-400 absolute right-4 top-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
                     </svg>
                 </div>
             </div>
 
-            <!-- أزرار السلة ولوحة الإدارة -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <!-- زر سلة المشتريات -->
-                <button type="button" onclick="openCartDrawer()" class="relative bg-kitty-50 hover:bg-kitty-100 text-kitty-700 border border-kitty-200 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-2">
-                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-kitty-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            <!-- زر حقيبة التسوق -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="openCartDrawer()" class="relative bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-kawaii transition-all flex items-center gap-2 active:scale-95">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
                     </svg>
-                    <span class="hidden sm:inline">السلة</span>
-                    <span id="cart-badge" class="bg-kitty-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-full">0</span>
-                </button>
-
-                <!-- زر لوحة الإدارة -->
-                <button type="button" onclick="handleAdminAccess()" class="bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                    </svg>
-                    <span>الإدارة</span>
+                    <span>حقيبة التسوق</span>
+                    <span id="cart-badge" class="bg-white text-kitty-700 text-xs font-black min-w-[22px] h-[22px] px-1.5 rounded-full flex items-center justify-center shadow-2xs">0</span>
                 </button>
             </div>
         </div>
@@ -123,203 +151,304 @@
         <!-- شريط البحث للجوال -->
         <div class="md:hidden px-4 pb-3">
             <div class="relative w-full">
-                <input type="text" id="search-input-mobile" oninput="handleSearch(this.value)" placeholder="ابحثي في متجر nonah..." 
-                    class="w-full bg-kitty-50/90 border border-kitty-200 focus:border-kitty-400 focus:bg-white rounded-full py-2 pr-10 pl-4 text-xs text-slate-700 placeholder-kitty-400 outline-none">
+                <input type="text" id="search-input-mobile" oninput="handleSearch(this.value)" placeholder="ابحثي في متجر nonah..."
+                    class="w-full bg-kitty-50/90 border border-kitty-200 focus:border-kitty-400 focus:bg-white rounded-full py-2 pr-10 pl-4 text-xs text-slate-700 placeholder-kitty-400 transition-all outline-none">
                 <svg class="w-4 h-4 text-kitty-400 absolute right-3.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
                 </svg>
             </div>
         </div>
     </header>
 
     <!-- =====================================================================
-         المحتوى الرئيسي (Main Content)
+         المحتوى الرئيسي للمتجر (Main Content)
     ===================================================================== -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 relative z-10">
-        
-        <!-- البانر الترحيبي -->
-        <section class="relative bg-gradient-to-l from-kitty-100 via-kitty-50 to-white border border-kitty-200/80 rounded-[2rem] p-6 sm:p-10 mb-8 overflow-hidden shadow-kawaii">
-            <div class="absolute -left-10 -bottom-10 w-52 h-52 bg-kitty-200/40 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="absolute right-1/3 -top-12 w-40 h-40 bg-kitty-300/25 rounded-full blur-2xl pointer-events-none"></div>
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12">
+
+        <!-- البانر الحي المتحرك بطابع هيلوكيتي -->
+        <section class="relative overflow-hidden rounded-[2rem] live-hero-bg border border-kitty-200/80 shadow-kawaii px-6 py-10 sm:px-12 sm:py-14 mb-8 sm:mb-10">
+            <!-- حاوية الفيونكات والقلوب والنجوم العائمة -->
+            <div id="hero-particles" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+            <!-- فيونكة زخرفية كبيرة في الزاوية -->
+            <div class="hidden sm:block absolute -left-8 -bottom-8 text-kitty-300/45 pointer-events-none select-none rotate-12">
+                <svg class="w-56 h-40" viewBox="0 0 64 44" fill="currentColor">
+                    <path d="M23 15C15 5 3 6 3 22s12 17 20 7c2 3 6 5 9 5s7-2 9-5c8 10 20 9 20-7S49 5 41 15c-2-3-6-5-9-5s-7 2-9 5z"/>
+                    <circle cx="32" cy="22" r="7" fill="#fff5f8"/>
+                </svg>
+            </div>
 
             <!-- محتوى البانر الترحيبي -->
             <div class="relative z-10 max-w-2xl">
-                <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-md border border-kitty-200 text-kitty-700 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 shadow-sm">
+                <div class="inline-flex items-center gap-2 bg-white/85 backdrop-blur-md border border-kitty-200 text-kitty-700 text-xs font-extrabold px-4 py-1.5 rounded-full mb-4 shadow-2xs">
                     <span class="w-2 h-2 rounded-full bg-kitty-500 animate-ping"></span>
                     <span>أهلاً بكِ في عالم متجر nonah الساحر</span>
                 </div>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-kitty-950 mb-3 leading-snug">
-                    تألقي بأجمل المختارات العصرية واللمسات الفريدة
+                <h2 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-black text-kitty-950 mb-3.5 leading-snug">
+                    تشكيلة وردية حصرية تجمع بين <span class="text-kitty-600 underline decoration-kitty-300 decoration-wavy underline-offset-8">الأناقة واللطافة</span>
                 </h2>
-                <p class="text-xs sm:text-base text-kitty-800/80 leading-relaxed">
-                    تصفحي تشكيلة متجددة من المنتجات المختارة بعناية، واطلبيها بكل سهولة بضغطة زر واحدة.
+                <p class="text-xs sm:text-base text-kitty-900/75 font-medium mb-6 leading-relaxed max-w-xl">
+                    استكشفي أجمل الإكسسوارات، الحقائب، والهدايا المختارة بعناية في متجر nonah لتمنح يومكِ إشراقة ناعمة ومميزة.
                 </p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="#catalog-section" class="bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-kawaii transition-all inline-flex items-center gap-2 active:scale-95">
+                        <span>تصفحي التشكيلة الآن</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </a>
+                </div>
             </div>
         </section>
 
         <!-- شريط الأقسام والفرز -->
-        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <!-- أزرار الأقسام -->
-            <div id="categories-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <section id="catalog-section" class="mb-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <!-- أزرار الأقسام -->
+                <div id="categories-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <!-- يتم توليد الأزرار برمجياً -->
+                </div>
 
-            <!-- عدد المنتجات والترتيب -->
-            <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                <span id="products-count" class="text-xs font-bold text-kitty-700 bg-kitty-100/80 px-3 py-1.5 rounded-full">0 منتج</span>
-                <select id="sort-select" onchange="handleSort(this.value)" class="bg-white border border-kitty-200 text-kitty-900 text-xs font-bold rounded-full px-3.5 py-2 outline-none focus:border-kitty-400 cursor-pointer">
-                    <option value="newest">الأحدث أولاً</option>
-                    <option value="price-asc">السعر: من الأقل للأعلى</option>
-                    <option value="price-desc">السعر: من الأعلى للأقل</option>
-                </select>
+                <!-- عدد المنتجات والفرز -->
+                <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                    <span id="products-count" class="text-xs font-extrabold text-kitty-700 bg-kitty-100/80 px-3.5 py-1.5 rounded-full">0 منتج</span>
+                    <select id="sort-select" onchange="handleSort(this.value)" class="bg-white border border-kitty-200 rounded-full px-4 py-2 text-xs font-bold text-kitty-900 outline-none focus:border-kitty-400 shadow-2xs cursor-pointer">
+                        <option value="newest">الأحدث إضافة</option>
+                        <option value="price-asc">السعر: من الأقل للأعلى</option>
+                        <option value="price-desc">السعر: من الأعلى للأقل</option>
+                    </select>
+                </div>
             </div>
         </section>
 
-        <!-- شبكة عرض المنتجات -->
-        <section id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6"></section>
-
-        <!-- حالة عدم وجود منتجات -->
-        <div id="empty-state" class="hidden bg-white/90 border border-kitty-100 rounded-[2rem] p-10 sm:p-14 text-center my-8 shadow-kawaii">
-            <div class="w-16 h-16 bg-kitty-100 text-kitty-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                </svg>
+        <!-- شبكة عرض المنتجات الحية -->
+        <section>
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- يتم توليد بطاقات المنتجات الحية برمجياً -->
             </div>
-            <h3 id="empty-state-title" class="text-lg sm:text-xl font-extrabold text-kitty-950 mb-2">متجر nonah جاهز لإضافة منتجاتك الأولى</h3>
-            <p id="empty-state-subtitle" class="text-sm text-kitty-700/75 max-w-md mx-auto leading-relaxed">
-                لا توجد أصناف معروضة حالياً. ترقبي إضافة أجمل منتجات متجر nonah قريباً!
-            </p>
-            <button type="button" id="empty-reset-btn" onclick="resetFilters()" class="hidden mt-5 bg-kitty-100 hover:bg-kitty-200 text-kitty-800 px-5 py-2.5 rounded-full text-xs font-bold transition-all">
-                عرض جميع المنتجات
-            </button>
-        </div>
+
+            <!-- الحالة الفارغة الترحيبية الافتراضية -->
+            <div id="empty-state" class="bg-white/90 border-2 border-dashed border-kitty-200 rounded-[2rem] py-16 px-6 text-center shadow-2xs">
+                <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-kitty-100/80 text-kitty-500 flex items-center justify-center shadow-2xs">
+                    <svg class="w-11 h-11" viewBox="0 0 64 44" fill="currentColor">
+                        <path d="M23 15C15 5 3 6 3 22s12 17 20 7c2 3 6 5 9 5s7-2 9-5c8 10 20 9 20-7S49 5 41 15c-2-3-6-5-9-5s-7 2-9 5z"/>
+                        <circle cx="32" cy="22" r="7" fill="#fff5f8"/>
+                    </svg>
+                </div>
+                <h3 id="empty-state-title" class="text-lg sm:text-xl font-black text-kitty-950 mb-2">
+                    متجر nonah جاهز لإضافة منتجاتك الأولى
+                </h3>
+                <p id="empty-state-subtitle" class="text-xs sm:text-sm text-kitty-700/75 max-w-md mx-auto leading-relaxed">
+                    لا توجد أصناف معروضة حالياً. ترقبي إضافة أجمل منتجات متجر nonah قريباً!
+                </p>
+                <button id="empty-reset-btn" onclick="resetFilters()" class="hidden mt-5 bg-kitty-100 hover:bg-kitty-200 text-kitty-800 px-5 py-2.5 rounded-full text-xs font-bold transition-all">
+                    عرض جميع الأقسام
+                </button>
+            </div>
+        </section>
     </main>
 
     <!-- =====================================================================
-         التذييل (Footer)
+         تذييل الصفحة مع زر الدخول السري لإدارة المتجر (Footer)
     ===================================================================== -->
-    <footer class="bg-white border-t border-kitty-100 mt-16 py-8 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-kitty-800/70">
+    <footer class="bg-white border-t border-kitty-100 mt-12 py-7">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-kitty-800/75">
             <div class="flex items-center gap-2">
                 <span class="inline-block w-2.5 h-2.5 rounded-full bg-kitty-400"></span>
-                <span id="footer-store-name" class="font-extrabold text-kitty-900">متجر nonah</span>
+                <span id="footer-store-name" class="font-black text-kitty-950">متجر nonah</span>
                 <span>— جميع الحقوق محفوظة &copy; 2026</span>
             </div>
-            <p class="text-xs text-kitty-600/75">صُمم بكل حب وأناقة لتجربة تسوق مميزة</p>
+
+            <!-- زر الدخول لإدارة المتجر (يظهر هنا فقط في أسفل الموقع) -->
+            <button onclick="handleAdminFooterClick()" class="inline-flex items-center gap-2 text-xs font-bold text-kitty-700 hover:text-kitty-900 bg-kitty-50 hover:bg-kitty-100 border border-kitty-200 px-4 py-2 rounded-full transition-all">
+                <svg class="w-3.5 h-3.5 text-kitty-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+                <span>الدخول لإدارة المتجر</span>
+            </button>
         </div>
     </footer>
 
     <!-- =====================================================================
-         نافذة تسجيل دخول الإدارة (Admin Login Modal)
+         نافذة عرض تفاصيل المنتج وتقليب الصور بحجم أكبر (Quick-View Modal)
+    ===================================================================== -->
+    <div id="product-detail-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="fixed inset-0 bg-kitty-950/55 backdrop-blur-xs transition-opacity" onclick="closeProductDetailModal()"></div>
+        <div class="bg-white rounded-[2rem] max-w-2xl w-full overflow-hidden relative z-10 shadow-2xl border border-kitty-100 grid grid-cols-1 md:grid-cols-2">
+            <!-- عارض الصور التفاعلي -->
+            <div class="relative aspect-square md:aspect-auto md:min-h-[360px] bg-kitty-50 flex items-center justify-center overflow-hidden select-none">
+                <img id="detail-main-image" src="" alt="" class="w-full h-full object-cover transition-all duration-300">
+                <span id="detail-image-counter" class="hidden absolute top-3 left-3 bg-kitty-950/70 backdrop-blur-xs text-white text-[11px] font-bold px-3 py-1 rounded-full">1 / 1</span>
+                <button type="button" onclick="stepDetailImage(-1)" id="detail-prev-btn" aria-label="الصورة السابقة"
+                    class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-kitty-700 text-lg font-black shadow-md flex items-center justify-center transition-transform active:scale-90">
+                    &#8250;
+                </button>
+                <button type="button" onclick="stepDetailImage(1)" id="detail-next-btn" aria-label="الصورة التالية"
+                    class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-kitty-700 text-lg font-black shadow-md flex items-center justify-center transition-transform active:scale-90">
+                    &#8249;
+                </button>
+            </div>
+
+            <!-- تفاصيل الصنف ومصغرات الصور -->
+            <div class="p-6 flex flex-col justify-between space-y-4">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span id="detail-category" class="bg-kitty-100 text-kitty-800 text-xs font-extrabold px-3.5 py-1 rounded-full"></span>
+                        <button type="button" onclick="closeProductDetailModal()" class="w-8 h-8 rounded-full bg-kitty-50 hover:bg-kitty-100 text-kitty-700 flex items-center justify-center text-lg font-bold leading-none">&times;</button>
+                    </div>
+                    <h3 id="detail-name" class="text-xl font-black text-kitty-950 mb-2"></h3>
+                    <p id="detail-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4"></p>
+
+                    <!-- مصغرات الصور الـ 5 للتنقل المباشر -->
+                    <div id="detail-thumbs-wrapper" class="hidden">
+                        <span class="block text-[11px] font-bold text-kitty-600 mb-2">تصفحي صور المنتج:</span>
+                        <div id="detail-thumbs" class="flex items-center gap-2 flex-wrap"></div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-kitty-100 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] text-kitty-500 font-bold block">السعر</span>
+                        <span id="detail-price" class="text-xl font-black text-kitty-600"></span>
+                    </div>
+                    <button type="button" id="detail-add-cart-btn" class="bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-bold px-5 py-3 rounded-full text-xs sm:text-sm shadow-kawaii transition-all active:scale-95">
+                        + أضف للسلة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         نافذة تسجيل دخول المدير (Admin Password Modal)
     ===================================================================== -->
     <div id="admin-login-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-        <div class="fixed inset-0 bg-kitty-950/50 backdrop-blur-sm" onclick="closeAdminLoginModal()"></div>
-        <div class="bg-white rounded-[2rem] max-w-sm w-full p-6 sm:p-7 relative z-10 shadow-2xl border border-kitty-100">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-extrabold text-kitty-950">دخول لوحة الإدارة</h3>
-                <button type="button" onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-kitty-600 text-2xl leading-none">&times;</button>
+        <div class="fixed inset-0 bg-kitty-950/50 backdrop-blur-xs" onclick="closeAdminLoginModal()"></div>
+        <div class="bg-white rounded-[2rem] max-w-sm w-full p-6 sm:p-7 relative z-10 shadow-2xl border border-kitty-100 text-center">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-kitty-100 text-kitty-600 flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
             </div>
-            <p class="text-xs text-slate-500 mb-4 leading-relaxed">أدخلي كلمة مرور الإدارة لإضافة المنتجات أو تعديل إعدادات المتجر (الافتراضية: 1234).</p>
-            <form onsubmit="verifyAdminLogin(event)" class="space-y-4">
-                <input type="password" id="admin-password-input" required placeholder="كلمة المرور..." 
-                    class="w-full border border-kitty-200 rounded-2xl px-4 py-3 text-sm focus:border-kitty-500 focus:ring-2 focus:ring-kitty-100 outline-none">
-                <button type="submit" class="w-full bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-bold py-3 rounded-2xl text-sm shadow-kawaii transition-all">
-                    دخول للوحة التحكم
-                </button>
+            <h3 class="text-lg font-black text-kitty-950 mb-1">إدارة متجر nonah</h3>
+            <p class="text-xs text-slate-500 mb-5">أدخلي كلمة مرور الإدارة للمتابعة (الافتراضية: 1234)</p>
+            <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+                <input type="password" id="admin-password-input" required placeholder="••••••••"
+                    class="w-full text-center tracking-widest border border-kitty-200 rounded-2xl px-4 py-3 text-sm font-bold focus:border-kitty-500 focus:ring-2 focus:ring-kitty-100 outline-none">
+                <div class="flex items-center gap-2">
+                    <button type="submit" class="flex-1 bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-bold py-3 rounded-full text-xs sm:text-sm shadow-kawaii transition-all">
+                        دخول
+                    </button>
+                    <button type="button" onclick="closeAdminLoginModal()" class="px-5 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-all">
+                        إلغاء
+                    </button>
+                </div>
             </form>
         </div>
     </div>
 
     <!-- =====================================================================
-         لوحة تحكم الإدارة المتكاملة (Admin Dashboard Modal)
+         لوحة إدارة متجر nonah المخفية (Admin Panel Modal)
     ===================================================================== -->
-    <div id="admin-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-5">
-        <div class="fixed inset-0 bg-kitty-950/60 backdrop-blur-sm" onclick="closeAdminModal()"></div>
-        <div class="bg-white rounded-[2rem] max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden relative z-10 shadow-2xl border border-kitty-100">
-            
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-4">
+        <div class="fixed inset-0 bg-kitty-950/60 backdrop-blur-xs" onclick="closeAdminModal()"></div>
+        <div class="bg-white rounded-[2rem] max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden relative z-10 shadow-2xl border border-kitty-100">
+
             <!-- رأس لوحة التحكم -->
-            <div class="bg-gradient-to-l from-kitty-700 via-kitty-600 to-kitty-500 text-white px-6 py-4 flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center">
+            <div class="bg-gradient-to-l from-kitty-700 via-kitty-600 to-kitty-500 text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 bg-white/20 rounded-2xl flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                         </svg>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h2 class="text-base sm:text-lg font-extrabold">لوحة إدارة متجر nonah</h2>
-                            <span id="github-status-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 class="text-base sm:text-lg font-black">لوحة إدارة متجر nonah</h2>
+                            <span id="github-status-badge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/20 text-white">
                                 غير مربوط بـ GitHub
                             </span>
                         </div>
-                        <p class="text-[11px] text-kitty-100">إضافة الأصناف ورفع الصور (حتى 5 صور لكل صنف) ومزامنتها تلقائياً للجميع</p>
+                        <p class="text-[11px] text-kitty-100 truncate">رفع حتى 5 صور لكل صنف ومزامنتها تلقائياً لجميع الزوار</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="logoutAdmin()" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full font-bold transition-all">خروج</button>
-                    <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xl leading-none">&times;</button>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="logoutAdmin()" class="text-xs font-bold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full transition-colors">
+                        خروج
+                    </button>
+                    <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg font-bold">
+                        &times;
+                    </button>
                 </div>
             </div>
 
-            <!-- تبويبات لوحة الإدارة -->
-            <div class="bg-kitty-50/70 border-b border-kitty-100 px-6 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
-                <button type="button" onclick="switchAdminTab('add')" id="tab-btn-add" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-extrabold transition-all bg-kitty-600 text-white">
-                    + إضافة / تعديل صنف
+            <!-- شريط التبويبات -->
+            <div class="flex border-b border-kitty-100 bg-kitty-50/70 px-3 sm:px-6 overflow-x-auto no-scrollbar shrink-0">
+                <button onclick="switchAdminTab('add')" id="tab-btn-add" class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-extrabold border-b-2 border-kitty-600 text-kitty-700 whitespace-nowrap">
+                    <span id="form-tab-title">+ إضافة صنف جديد</span>
                 </button>
-                <button type="button" onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-extrabold transition-all text-kitty-800 hover:bg-kitty-100">
-                    إدارة الأصناف (<span id="admin-items-count">0</span>)
+                <button onclick="switchAdminTab('list')" id="tab-btn-list" class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-kitty-700 whitespace-nowrap">
+                    الأصناف المضافة (<span id="admin-items-count">0</span>)
                 </button>
-                <button type="button" onclick="switchAdminTab('categories')" id="tab-btn-categories" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-extrabold transition-all text-kitty-800 hover:bg-kitty-100">
-                    الأقسام
+                <button onclick="switchAdminTab('categories')" id="tab-btn-categories" class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-kitty-700 whitespace-nowrap">
+                    إدارة الأقسام
                 </button>
-                <button type="button" onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-extrabold transition-all text-kitty-800 hover:bg-kitty-100">
-                    الإعدادات والربط السحابي
+                <button onclick="switchAdminTab('github')" id="tab-btn-github" class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-kitty-700 whitespace-nowrap">
+                    ربط GitHub للنشر التلقائي
+                </button>
+                <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-kitty-700 whitespace-nowrap">
+                    إعدادات المتجر
                 </button>
             </div>
 
-            <!-- محتوى التبويبات -->
-            <div class="p-6 overflow-y-auto flex-1 space-y-6">
-                
-                <!-- تبويب 1: إضافة أو تعديل منتج -->
+            <!-- تنبيه حالة الربط مع GitHub -->
+            <div id="github-warning-banner" class="bg-amber-50 border-b border-amber-200 px-5 py-2.5 flex items-center justify-between gap-3 text-xs text-amber-900 shrink-0">
+                <span>⚠️ لم يتم ربط مستودع GitHub بعد؛ التغييرات ستُحفظ محلياً في متصفحك فقط حتى تربطي المستودع لتظهر للجميع تلقائياً.</span>
+                <button onclick="switchAdminTab('github')" class="font-extrabold underline text-amber-950 shrink-0">اربطي الآن</button>
+            </div>
+
+            <!-- محتوى لوحة التحكم القابل للتمرير -->
+            <div class="p-5 sm:p-6 overflow-y-auto flex-1">
+
+                <!-- 1. تبويب إضافة / تعديل صنف (مع 5 صور) -->
                 <div id="admin-tab-add" class="admin-tab-content">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 id="form-tab-title" class="text-base sm:text-lg font-extrabold text-kitty-950">+ إضافة صنف جديد</h3>
-                        <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs font-bold text-red-600 bg-red-50 px-3 py-1.5 rounded-full hover:bg-red-100">
-                            إلغاء التعديل
-                        </button>
-                    </div>
-
                     <form id="product-form" onsubmit="saveProduct(event)" class="grid grid-cols-1 md:grid-cols-12 gap-6">
                         <input type="hidden" id="edit-product-id" value="">
 
-                        <!-- تفاصيل المنتج -->
+                        <!-- بيانات الصنف -->
                         <div class="md:col-span-7 space-y-4">
                             <div>
                                 <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">اسم الصنف <span class="text-kitty-600">*</span></label>
-                                <input type="text" id="prod-name" required placeholder="مثال: حقيبة nonah الوردية الفاخرة" 
+                                <input type="text" id="prod-name" required placeholder="مثال: حقيبة nonah الوردية الفاخرة"
                                     class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm focus:border-kitty-500 focus:ring-2 focus:ring-kitty-100 outline-none">
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">السعر (<span id="form-currency-label">ر.س</span>) <span class="text-kitty-600">*</span></label>
-                                    <input type="number" id="prod-price" step="0.01" min="0" required placeholder="0.00" 
-                                        class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm focus:border-kitty-500 focus:ring-2 focus:ring-kitty-100 outline-none">
+                                    <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">السعر <span class="text-kitty-600">*</span></label>
+                                    <div class="relative">
+                                        <input type="number" id="prod-price" step="0.01" min="0" required placeholder="0.00"
+                                            class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 pl-14 text-sm focus:border-kitty-500 focus:ring-2 focus:ring-kitty-100 outline-none">
+                                        <span id="form-currency-label" class="absolute left-3.5 top-2.5 text-xs font-extrabold text-kitty-600">ر.س</span>
+                                    </div>
                                 </div>
 
                                 <div>
-                                    <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">القسم <span class="text-kitty-600">*</span></label>
-                                    <select id="prod-category-select" onchange="handleCategorySelectChange(this.value)" 
+                                    <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">القسم / التصنيف <span class="text-kitty-600">*</span></label>
+                                    <select id="prod-category-select" onchange="handleCategorySelectChange(this.value)"
                                         class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm bg-white focus:border-kitty-500 outline-none">
                                     </select>
-                                    <input type="text" id="prod-new-category-input" placeholder="اكتبي اسم القسم الجديد..." 
-                                        class="hidden mt-2 w-full border border-kitty-300 rounded-2xl px-4 py-2 text-xs focus:border-kitty-500 outline-none">
+                                    <input type="text" id="prod-new-category-input" placeholder="اكتبي اسم القسم الجديد..."
+                                        class="hidden mt-2 w-full border border-kitty-300 rounded-2xl px-4 py-2 text-sm focus:border-kitty-500 outline-none">
                                 </div>
                             </div>
 
                             <div>
                                 <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">وصف الصنف</label>
-                                <textarea id="prod-desc" rows="4" placeholder="اكتبي وصفاً جذاباً يوضح مميزات المنتج وخامته وأبعاده..." 
-                                    class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm focus:border-kitty-500 focus:ring-2 focus:ring-kitty-100 outline-none"></textarea>
+                                <textarea id="prod-desc" rows="4" placeholder="اكتبي تفاصيل ومواصفات المنتج اللطيفة هنا..."
+                                    class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm focus:border-kitty-500 focus:ring-2 focus:ring-kitty-100 outline-none resize-none"></textarea>
                             </div>
                         </div>
 
@@ -330,7 +459,8 @@
                                     <label class="block text-xs sm:text-sm font-bold text-kitty-950">صور الصنف (حتى 5 صور) <span class="text-kitty-600">*</span></label>
                                     <span id="images-count-badge" class="text-[11px] font-extrabold bg-white text-kitty-700 border border-kitty-200 px-2.5 py-0.5 rounded-full">0 / 5 صور</span>
                                 </div>
-                                
+
+                                <!-- معاينة الصورة المختارة -->
                                 <div class="relative w-full h-44 bg-white border-2 border-dashed border-kitty-300 rounded-2xl overflow-hidden flex flex-col items-center justify-center mb-3">
                                     <img id="image-preview" src="" alt="معاينة الصورة" class="hidden w-full h-full object-cover">
                                     <div id="image-placeholder" class="text-center p-4">
@@ -338,187 +468,192 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                                         </svg>
                                         <p class="text-xs text-kitty-700 font-bold">ارفعي حتى 5 صور للصنف من جهازك</p>
-                                        <p class="text-[11px] text-slate-400 mt-0.5">تُقلب الصور تلقائياً في بطاقة المنتج ويتم ضغطها تلقائياً</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">تُقلب الصور تلقائياً في بطاقة المنتج ويتم ضغطها لسرعة التحميل</p>
                                     </div>
                                     <button type="button" id="clear-img-btn" onclick="clearProductImages()" class="hidden absolute top-2 left-2 bg-red-500 text-white px-2.5 py-1 rounded-full text-xs font-bold shadow hover:bg-red-600">
-                                        إزالة الكل
+                                        حذف الكل
                                     </button>
                                 </div>
 
-                                <!-- شريط مصغرات الصور المرفوعة (الحد الأقصى 5 صور) -->
+                                <!-- شريط مصغرات الصور الـ 5 (مع إمكانية تعيين الرئيسية أو حذف صورة) -->
                                 <div id="product-images-thumbnails" class="grid grid-cols-5 gap-2 mb-3"></div>
 
-                                <label class="w-full flex items-center justify-center gap-2 bg-white hover:bg-kitty-100/70 text-kitty-700 border border-kitty-300 font-bold text-xs py-3 px-4 rounded-2xl cursor-pointer transition-all shadow-sm">
+                                <label class="w-full flex items-center justify-center gap-2 bg-white hover:bg-kitty-100/70 text-kitty-700 border border-kitty-300 font-bold text-xs py-3 px-4 rounded-2xl cursor-pointer transition-all shadow-2xs">
                                     <svg class="w-4 h-4 text-kitty-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
                                     </svg>
-                                    <span>اختيار صورة أو أكثر من الجهاز (حد أقصى 5)</span>
+                                    <span>اختيار صورة أو أكثر (بحد أقصى 5 صور)</span>
                                     <input type="file" id="prod-image-file" accept="image/*" multiple class="hidden" onchange="handleImageUpload(event)">
                                 </label>
                             </div>
 
                             <div class="mt-4 pt-3 border-t border-kitty-200/70 flex items-center gap-2">
-                                <button type="submit" id="save-product-btn" class="w-full bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-extrabold py-3 px-4 rounded-2xl text-xs sm:text-sm shadow-kawaii transition-all flex items-center justify-center gap-2">
-                                    <span>حفظ الصنف ونشره الآن</span>
+                                <button type="submit" id="save-product-btn" class="flex-1 bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-bold py-3 px-4 rounded-full text-xs sm:text-sm shadow-kawaii transition-all">
+                                    حفظ ونشر للجميع
+                                </button>
+                                <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden px-4 py-3 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">
+                                    إلغاء
                                 </button>
                             </div>
                         </div>
                     </form>
                 </div>
 
-                <!-- تبويب 2: قائمة المنتجات الحالية -->
-                <div id="admin-tab-products" class="admin-tab-content hidden">
-                    <div class="flex items-center justify-between mb-3">
-                        <h3 class="text-base font-extrabold text-kitty-950">الأصناف المعروضة في المتجر</h3>
-                        <button type="button" onclick="syncToGitHubNow()" class="text-xs bg-kitty-100 hover:bg-kitty-200 text-kitty-800 font-bold px-3.5 py-1.5 rounded-full transition-all">
-                            مزامنة يدوية الآن
-                        </button>
+                <!-- 2. تبويب قائمة الأصناف المضافة -->
+                <div id="admin-tab-list" class="admin-tab-content hidden">
+                    <div id="admin-products-list" class="divide-y divide-kitty-100 border border-kitty-100 rounded-3xl overflow-hidden bg-white">
+                        <!-- يتم تعبئتها برمجياً -->
                     </div>
-                    <div id="admin-products-list" class="bg-white border border-kitty-100 rounded-2xl divide-y divide-kitty-100 overflow-hidden"></div>
                 </div>
 
-                <!-- تبويب 3: إدارة الأقسام -->
-                <div id="admin-tab-categories" class="admin-tab-content hidden space-y-4">
-                    <h3 class="text-base font-extrabold text-kitty-950">إدارة أقسام المتجر</h3>
+                <!-- 3. تبويب إدارة الأقسام -->
+                <div id="admin-tab-categories" class="admin-tab-content hidden space-y-5">
                     <form onsubmit="addNewCategory(event)" class="flex gap-2 max-w-md">
-                        <input type="text" id="new-category-name" required placeholder="اسم القسم الجديد..." 
-                            class="flex-1 border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm outline-none focus:border-kitty-500">
-                        <button type="submit" class="bg-kitty-600 hover:bg-kitty-700 text-white font-bold px-5 py-2.5 rounded-2xl text-xs sm:text-sm transition-all">
+                        <input type="text" id="new-category-name" required placeholder="اسم القسم الجديد (مثال: عطور، ساعات...)"
+                            class="flex-1 border border-kitty-200 rounded-full px-4 py-2.5 text-sm focus:border-kitty-500 outline-none">
+                        <button type="submit" class="bg-kitty-600 hover:bg-kitty-700 text-white font-bold px-5 py-2.5 rounded-full text-xs sm:text-sm transition-all">
                             + إضافة
                         </button>
                     </form>
-                    <div id="admin-categories-list" class="flex flex-wrap gap-2"></div>
+                    <div id="admin-categories-list" class="flex flex-wrap gap-2.5">
+                        <!-- يتم تعبئتها برمجياً -->
+                    </div>
                 </div>
 
-                <!-- تبويب 4: الإعدادات والربط التلقائي بـ GitHub -->
-                <div id="admin-tab-settings" class="admin-tab-content hidden space-y-6">
-                    <!-- إعدادات المتجر الأساسية -->
-                    <form onsubmit="saveStoreSettings(event)" class="bg-kitty-50/50 border border-kitty-100 rounded-3xl p-5 space-y-4">
-                        <h3 class="text-base font-extrabold text-kitty-950">إعدادات المتجر الأساسية</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-kitty-900 mb-1">اسم المتجر</label>
-                                <input type="text" id="set-store-name" required class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm bg-white outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-kitty-900 mb-1">العملة</label>
-                                <input type="text" id="set-currency" required class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm bg-white outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-kitty-900 mb-1">رقم الواتساب لاستقبال الطلبات (مع رمز الدولة)</label>
-                                <input type="text" id="set-whatsapp" placeholder="مثال: 966500000000" class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm bg-white outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-kitty-900 mb-1">كلمة مرور الإدارة الجديدة</label>
-                                <input type="text" id="set-admin-pass" required class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm bg-white outline-none">
-                            </div>
-                        </div>
-                        <button type="submit" class="bg-kitty-600 hover:bg-kitty-700 text-white font-bold px-5 py-2.5 rounded-2xl text-xs sm:text-sm transition-all">
-                            حفظ الإعدادات
-                        </button>
-                    </form>
+                <!-- 4. تبويب ربط GitHub للنشر التلقائي -->
+                <div id="admin-tab-github" class="admin-tab-content hidden space-y-5 max-w-xl">
+                    <div class="bg-kitty-50 border border-kitty-200 rounded-3xl p-4 sm:p-5 text-xs sm:text-sm text-kitty-950 space-y-2 leading-relaxed">
+                        <h4 class="font-black text-kitty-800">كيف يعمل النشر التلقائي للجميع؟</h4>
+                        <p>أدخلي بيانات مستودعك على <strong>GitHub</strong> ورمز الوصول (Token) مرة واحدة ليتم حفظ جميع الأصناف والصور تلقائياً في ملف <code class="bg-white px-2 py-0.5 rounded font-mono text-kitty-700">products.json</code> داخل مستودعك، وتظهر لجميع الزوار على Vercel أو GitHub Pages فوراً.</p>
+                    </div>
 
-                    <!-- الربط السحابي مع GitHub للنشر التلقائي لجميع الزوار -->
-                    <div class="bg-white border border-kitty-200 rounded-3xl p-5 space-y-4">
+                    <div class="space-y-4">
                         <div>
-                            <h3 class="text-base font-extrabold text-kitty-950">الربط التلقائي مع GitHub (لظهور التعديلات لجميع الزوار)</h3>
-                            <p class="text-xs text-slate-500 mt-1">عند ربط مستودع GitHub الخاص بالمتجر، سيتم تحديث ملف <code class="bg-kitty-50 px-1.5 py-0.5 rounded text-kitty-700">products.json</code> تلقائياً عند إضافة أو تعديل أي منتج.</p>
+                            <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">اسم المستخدم على GitHub (Owner) <span class="text-kitty-600">*</span></label>
+                            <input type="text" id="gh-owner" placeholder="username" dir="ltr"
+                                class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm font-mono focus:border-kitty-500 outline-none">
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-kitty-900 mb-1">اسم المستخدم في GitHub (Owner)</label>
-                                <input type="text" id="gh-owner" placeholder="username" class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-kitty-900 mb-1">اسم المستودع (Repository)</label>
-                                <input type="text" id="gh-repo" placeholder="nonah-store" class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-kitty-900 mb-1">اسم الفرع (Branch)</label>
-                                <input type="text" id="gh-branch" value="main" placeholder="main" class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-kitty-900 mb-1">رمز الوصول الشخصي (Personal Access Token)</label>
-                                <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx" class="w-full border border-kitty-200 rounded-2xl px-4 py-2 text-sm outline-none">
-                            </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">اسم المستودع (Repository) <span class="text-kitty-600">*</span></label>
+                            <input type="text" id="gh-repo" placeholder="nonah-store" dir="ltr"
+                                class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm font-mono focus:border-kitty-500 outline-none">
                         </div>
-                        <button type="button" id="test-gh-btn" onclick="saveAndTestGitHubConnection()" class="bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-bold px-5 py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm transition-all">
-                            حفظ واختبار الاتصال بـ GitHub
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">اسم الفرع (Branch)</label>
+                            <input type="text" id="gh-branch" value="main" placeholder="main" dir="ltr"
+                                class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm font-mono focus:border-kitty-500 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">رمز الوصول الشخصي (GitHub Personal Access Token) <span class="text-kitty-600">*</span></label>
+                            <input type="password" id="gh-token" placeholder="github_pat_xxxxxxxxxxxxxxxxx" dir="ltr"
+                                class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm font-mono focus:border-kitty-500 outline-none">
+                            <p class="text-[11px] text-slate-500 mt-1">يُحفظ هذا الرمز في متصفحك فقط ولا يظهر للزوار. تأكدي من منحه صلاحية <strong>Contents: Read and write</strong>.</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button type="button" id="test-gh-btn" onclick="saveAndTestGitHubConnection()"
+                                class="bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-bold px-6 py-3 rounded-full text-xs sm:text-sm shadow-kawaii transition-all">
+                                حفظ واختبار الاتصال بـ GitHub
+                            </button>
+                            <button type="button" onclick="syncToGitHubNow()"
+                                class="bg-kitty-100 hover:bg-kitty-200 text-kitty-800 font-bold px-5 py-3 rounded-full text-xs sm:text-sm transition-all">
+                                مزامنة يدوية الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. تبويب إعدادات المتجر -->
+                <div id="admin-tab-settings" class="admin-tab-content hidden space-y-4 max-w-lg">
+                    <div>
+                        <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">اسم المتجر</label>
+                        <input type="text" id="setting-store-name" value="متجر nonah"
+                            class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm focus:border-kitty-500 outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">العملة</label>
+                            <input type="text" id="setting-currency" value="ر.س"
+                                class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm focus:border-kitty-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">رقم واتساب لاستقبال الطلبات</label>
+                            <input type="text" id="setting-whatsapp" placeholder="966500000000" dir="ltr"
+                                class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm font-mono focus:border-kitty-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-bold text-kitty-950 mb-1.5">تغيير كلمة مرور لوحة الإدارة</label>
+                        <input type="text" id="setting-admin-pass" placeholder="اتركيه فارغاً للإبقاء على الحالية"
+                            class="w-full border border-kitty-200 rounded-2xl px-4 py-2.5 text-sm focus:border-kitty-500 outline-none">
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="button" onclick="saveStoreSettings()" class="bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-bold px-6 py-3 rounded-full text-xs sm:text-sm shadow-kawaii transition-all">
+                            حفظ الإعدادات ونشرها
                         </button>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>
 
     <!-- =====================================================================
-         نافذة عرض تفاصيل المنتج وتقليب الصور بحجم أكبر (Product Detail Modal)
-    ===================================================================== -->
-    <div id="product-detail-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-        <div class="fixed inset-0 bg-kitty-950/50 backdrop-blur-sm transition-opacity" onclick="closeProductDetailModal()"></div>
-        <div class="bg-white rounded-[2rem] max-w-2xl w-full overflow-hidden relative z-10 shadow-2xl border border-kitty-100 grid grid-cols-1 md:grid-cols-2">
-            <div class="relative aspect-square md:aspect-auto md:min-h-[340px] bg-kitty-50 flex items-center justify-center overflow-hidden">
-                <img id="detail-main-image" src="" alt="" class="w-full h-full object-cover transition-all duration-300">
-                <button type="button" onclick="stepDetailImage(-1)" id="detail-prev-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-kitty-700 font-extrabold shadow flex items-center justify-center">
-                    &#8250;
-                </button>
-                <button type="button" onclick="stepDetailImage(1)" id="detail-next-btn" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-kitty-700 font-extrabold shadow flex items-center justify-center">
-                    &#8249;
-                </button>
-            </div>
-            <div class="p-6 flex flex-col justify-between space-y-4">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <span id="detail-category" class="bg-kitty-100 text-kitty-800 text-xs font-extrabold px-3 py-1 rounded-full"></span>
-                        <button type="button" onclick="closeProductDetailModal()" class="text-slate-400 hover:text-kitty-600 text-xl font-bold leading-none">&times;</button>
-                    </div>
-                    <h3 id="detail-name" class="text-xl font-extrabold text-kitty-950 mb-2"></h3>
-                    <p id="detail-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4"></p>
-                    <div id="detail-thumbs" class="flex items-center gap-2 flex-wrap"></div>
-                </div>
-                <div class="pt-4 border-t border-kitty-100 flex items-center justify-between gap-3">
-                    <div>
-                        <span class="text-[11px] text-kitty-500 font-bold block">السعر</span>
-                        <span id="detail-price" class="text-xl font-extrabold text-kitty-600"></span>
-                    </div>
-                    <button type="button" id="detail-add-cart-btn" class="bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white font-bold px-5 py-3 rounded-full text-xs sm:text-sm shadow-kawaii transition-all">
-                        + أضف للسلة
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         قائمة سلة المشتريات الجانبية (Cart Drawer)
+         سلة المشتريات الجانبية والطلب عبر واتساب (Shopping Cart Drawer)
     ===================================================================== -->
     <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
-        <div class="fixed inset-0 bg-kitty-950/45 backdrop-blur-sm" onclick="closeCartDrawer()"></div>
-        <div class="fixed inset-y-0 left-0 max-w-md w-full bg-white shadow-2xl z-10 flex flex-col border-r border-kitty-100">
-            <div class="p-5 border-b border-kitty-100 flex items-center justify-between bg-kitty-50/60">
-                <h3 class="text-lg font-extrabold text-kitty-950">سلة المشتريات</h3>
-                <button type="button" onclick="closeCartDrawer()" class="text-slate-400 hover:text-kitty-600 text-2xl leading-none">&times;</button>
+        <div class="fixed inset-0 bg-kitty-950/50 backdrop-blur-xs" onclick="closeCartDrawer()"></div>
+        <div class="fixed inset-y-0 left-0 max-w-md w-full bg-white shadow-2xl flex flex-col z-10 border-r border-kitty-100">
+            <!-- رأس السلة -->
+            <div class="px-6 py-4 bg-gradient-to-l from-kitty-600 to-kitty-500 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <h3 class="font-black text-base">حقيبة تسوق متجر nonah</h3>
+                </div>
+                <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg font-bold">&times;</button>
             </div>
 
-            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+            <!-- محتوى السلة -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+                <!-- يتم تعبئتها برمجياً -->
+            </div>
 
-            <div class="p-5 border-t border-kitty-100 bg-kitty-50/40 space-y-4">
-                <div class="flex items-center justify-between text-base font-extrabold text-kitty-950">
-                    <span>الإجمالي:</span>
-                    <span id="cart-total-price" class="text-kitty-600 text-xl">0 ر.س</span>
+            <!-- ملخص الطلب -->
+            <div id="cart-footer" class="hidden border-t border-kitty-100 p-5 bg-kitty-50/50 space-y-4">
+                <div class="flex items-center justify-between text-sm font-extrabold text-kitty-950">
+                    <span>الإجمالي الكلي:</span>
+                    <span id="cart-total-amount" class="text-lg text-kitty-600 font-black">0 ر.س</span>
                 </div>
-                <button type="button" onclick="checkoutViaWhatsApp()" class="w-full bg-gradient-to-l from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-md transition-all flex items-center justify-center gap-2">
+
+                <div class="space-y-2.5">
+                    <input type="text" id="customer-name" placeholder="الاسم الكريم"
+                        class="w-full bg-white border border-kitty-200 rounded-2xl px-4 py-2.5 text-xs sm:text-sm outline-none focus:border-kitty-500">
+                    <input type="text" id="customer-address" placeholder="المدينة / عنوان التوصيل"
+                        class="w-full bg-white border border-kitty-200 rounded-2xl px-4 py-2.5 text-xs sm:text-sm outline-none focus:border-kitty-500">
+                </div>
+
+                <button onclick="checkoutViaWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-full text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 active:scale-95">
                     <span>إتمام الطلب عبر واتساب</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- إشعار منبثق (Toast) -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <!-- =====================================================================
+         إشعارات منبثقة أنيقة (Toast Notification)
+    ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- =====================================================================
-         المنطق البرمجي المتكامل والمزامنة التلقائية مع GitHub API
+         المنطق البرمجي المتكامل لمتجر nonah + المزامنة مع GitHub
     ===================================================================== -->
     <script>
         const DEFAULT_CATEGORIES = ["إكسسوارات", "حقائب", "ملابس", "هدايا"];
@@ -570,50 +705,51 @@
             applySettingsToUI();
             renderCategories();
             updateCartUI();
-            
+
             // جلب أحدث البيانات من ملف products.json المنشور في المستودع لجميع الزوار
             await fetchRemoteCatalog();
             startCardAutoSlideshow();
         });
 
+        // العناصر المتحركة في البانر الحي
         function initFloatingParticles() {
-            const container = document.getElementById('floating-particles');
+            const container = document.getElementById('hero-particles');
             if (!container) return;
-            const shapes = ['w-4 h-4 bg-kitty-200', 'w-6 h-6 bg-kitty-300/60', 'w-3 h-3 bg-kitty-400/50'];
-            let html = '';
+            const charms = ['🎀', '💖', '✨', '🌸', '💕'];
             for (let i = 0; i < 14; i++) {
-                const top = Math.floor(Math.random() * 90);
-                const left = Math.floor(Math.random() * 95);
-                const delay = (Math.random() * 5).toFixed(1);
-                const shape = shapes[i % shapes.length];
-                html += `<div class="floating-dot absolute rounded-full ${shape}" style="top:${top}%; left:${left}%; animation-delay:${delay}s;"></div>`;
+                const span = document.createElement('span');
+                span.className = 'floating-charm text-lg sm:text-2xl select-none';
+                span.textContent = charms[i % charms.length];
+                span.style.left = `${(i * 7.2) % 96}%`;
+                span.style.animationDuration = `${8 + (i % 6) * 2}s`;
+                span.style.animationDelay = `${(i % 5) * 1.4}s`;
+                container.appendChild(span);
             }
-            container.innerHTML = html;
         }
 
+        // تحميل البيانات المحفوظة محلياً
         function loadLocalState() {
             try {
-                const savedProds = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
-                const savedCats = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
-                const savedSets = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-                const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
-                const savedGh = localStorage.getItem(STORAGE_KEYS.GITHUB);
-                const savedAdmin = sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION);
+                const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+                if (savedProducts) state.products = JSON.parse(savedProducts);
 
-                if (savedProds) state.products = JSON.parse(savedProds);
-                if (savedCats) state.categories = JSON.parse(savedCats);
-                if (savedSets) {
-                    const parsedSets = JSON.parse(savedSets);
-                    if (parsedSets.storeName && parsedSets.storeName.includes('هيلو كيتي')) {
-                        parsedSets.storeName = DEFAULT_SETTINGS.storeName;
-                    }
-                    state.settings = { ...DEFAULT_SETTINGS, ...parsedSets };
-                }
+                const savedCategories = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
+                if (savedCategories) state.categories = JSON.parse(savedCategories);
+
+                const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+                if (savedSettings) state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
+
+                const savedGithub = localStorage.getItem(STORAGE_KEYS.GITHUB);
+                if (savedGithub) state.github = { ...state.github, ...JSON.parse(savedGithub) };
+
+                const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
                 if (savedCart) state.cart = JSON.parse(savedCart);
-                if (savedGh) state.github = { ...state.github, ...JSON.parse(savedGh) };
-                if (savedAdmin === 'true') state.isAdminLoggedIn = true;
+
+                if (sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION) === 'true') {
+                    state.isAdminLoggedIn = true;
+                }
             } catch (e) {
-                console.warn('Error loading local storage:', e);
+                console.error('Error loading local state:', e);
             }
         }
 
@@ -622,88 +758,42 @@
                 localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
                 localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(state.categories));
                 localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
-                localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
                 localStorage.setItem(STORAGE_KEYS.GITHUB, JSON.stringify(state.github));
+                localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
             } catch (e) {
-                showToast('مساحة التخزين المحلية ممتلئة، يفضل الربط بـ GitHub', 'error');
+                console.error('Error persisting local state:', e);
             }
         }
 
-        // دالة مساعدة لتوحيد مفاتيح المنتج سواء كانت بالإنجليزية أو مترجمة للعربية
-        function normalizeProductItem(raw) {
-            if (!raw || typeof raw !== 'object') return null;
-            const id = raw.id || raw['بطاقة تعريف'] || raw['معرف'] || ('nonah_prod_' + Date.now() + Math.random());
-            const name = raw.name || raw['اسم'] || raw['الاسم'] || '';
-            const price = parseFloat(raw.price ?? raw['سعر'] ?? raw['السعر'] ?? 0) || 0;
-            const category = raw.category || raw['فئة'] || raw['القسم'] || 'عام';
-            const description = raw.description || raw['وصف'] || raw['الوصف'] || '';
-            const createdAt = raw.createdAt || raw['تاريخ الإنشاء'] || Date.now();
-            let images = [];
-            if (Array.isArray(raw.images)) images = raw.images;
-            else if (Array.isArray(raw['صور'])) images = raw['صور'];
-            else if (raw.image) images = [raw.image];
-            else if (raw['صورة']) images = [raw['صورة']];
-            images = images.slice(0, MAX_PRODUCT_IMAGES);
-            return {
-                id,
-                name,
-                price,
-                category,
-                description,
-                images,
-                image: images[0] || '',
-                createdAt
-            };
-        }
-
-        // جلب الكتالوج المنشور (products.json) للزوار
+        // جلب الكتالوج المنشور من ملف products.json في المستودع لجميع الزوار
         async function fetchRemoteCatalog() {
             try {
-                let data = null;
-                // المحاولة الأولى: الجلب المباشر من مسار الموقع
-                const res = await fetch(`./products.json?t=${Date.now()}`);
+                const res = await fetch(`./products.json?t=${Date.now()}`, { cache: 'no-store' });
                 if (res.ok) {
-                    data = await res.json();
-                } else if (state.github.owner && state.github.repo) {
-                    // المحاولة الثانية: الجلب عبر رابط GitHub Raw إذا كان الموقع يعمل محلياً أو لم يتحدث GitHub Pages بعد
-                    const branch = state.github.branch || 'main';
-                    const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(state.github.owner)}/${encodeURIComponent(state.github.repo)}/${encodeURIComponent(branch)}/products.json?t=${Date.now()}`;
-                    const rawRes = await fetch(rawUrl);
-                    if (rawRes.ok) data = await rawRes.json();
-                }
-
-                if (data && typeof data === 'object') {
-                    const rawProducts = Array.isArray(data.products) ? data.products : (Array.isArray(data['منتجات']) ? data['منتجات'] : null);
-                    if (rawProducts) {
-                        state.products = rawProducts.map(normalizeProductItem).filter(Boolean);
+                    const data = await res.json();
+                    if (Array.isArray(data.products)) {
+                        state.products = data.products;
                     }
-                    const rawCategories = Array.isArray(data.categories) ? data.categories : (Array.isArray(data['فئات']) ? data['فئات'] : null);
-                    if (rawCategories && rawCategories.length > 0) {
-                        state.categories = rawCategories;
+                    if (Array.isArray(data.categories) && data.categories.length > 0) {
+                        state.categories = data.categories;
                     }
-                    const pubSet = data.publicSettings || data['الإعدادات العامة'];
-                    if (pubSet) {
-                        const incomingName = pubSet.storeName || pubSet['اسم المتجر'] || '';
-                        if (incomingName && !incomingName.includes('هيلو كيتي') && !incomingName.includes('نونا')) {
-                            state.settings.storeName = incomingName;
-                        } else {
-                            state.settings.storeName = DEFAULT_SETTINGS.storeName;
-                        }
-                        state.settings.currency = pubSet.currency || pubSet['عملة'] || state.settings.currency;
-                        state.settings.whatsapp = pubSet.whatsapp || pubSet['واتساب'] || state.settings.whatsapp;
+                    if (data.publicSettings) {
+                        state.settings.storeName = data.publicSettings.storeName || state.settings.storeName;
+                        state.settings.currency = data.publicSettings.currency || state.settings.currency;
+                        state.settings.whatsapp = data.publicSettings.whatsapp || state.settings.whatsapp;
                     }
                     persistLocalState();
                     applySettingsToUI();
                     renderCategories();
                 }
-            } catch (e) {
-                // العمل بالبيانات المحلية في حال عدم وجود ملف products.json بعد
+            } catch (err) {
+                // في حال عدم وجود ملف products.json بعد، نعتمد على الحالة المحلية الفارغة
             } finally {
                 renderProducts();
-                updateCartUI();
             }
         }
 
+        // تحويل نص UTF-8 إلى Base64 بشكل آمن للغة العربية
         function utf8ToBase64(str) {
             const bytes = new TextEncoder().encode(str);
             let binString = '';
@@ -713,7 +803,7 @@
             return btoa(binString);
         }
 
-        // رفع الكتالوج تلقائياً إلى مستودع GitHub
+        // دفع التغييرات إلى مستودع GitHub تلقائياً (products.json)
         async function pushCatalogToGitHub(commitMessage = 'تحديث منتجات متجر nonah') {
             const { owner, repo, branch, token } = state.github;
             if (!owner || !repo || !token) {
@@ -723,17 +813,21 @@
             const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/products.json`;
 
             try {
-                // 1. التحقق من وجود الملف مسبقاً للحصول على sha
+                // 1. التحقق من وجود الملف مسبقاً للحصول على الـ SHA
                 let existingSha = null;
-                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch || 'main')}`, {
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch || 'main')}&t=${Date.now()}`, {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                         'Accept': 'application/vnd.github+json'
                     }
                 });
+
                 if (getRes.ok) {
                     const existingFile = await getRes.json();
                     existingSha = existingFile.sha;
+                } else if (getRes.status !== 404) {
+                    const errData = await getRes.json().catch(() => ({}));
+                    throw new Error(errData.message || `خطأ في الاتصال بـ GitHub (${getRes.status})`);
                 }
 
                 // 2. تجهيز محتوى ملف products.json (بدون تضمين أي كلمات مرور أو توكن)
@@ -811,14 +905,13 @@
                 });
 
                 if (!res.ok) {
-                    throw new Error('تأكد من صحة اسم المستخدم والمستودع وصلاحية الـ Token');
+                    throw new Error('تأكدي من صحة اسم المستخدم والمستودع وصلاحية الـ Token');
                 }
 
                 state.github = { owner, repo, branch, token };
                 persistLocalState();
                 applySettingsToUI();
 
-                // إنشاء أو تحديث ملف products.json فوراً للتأكد من صلاحية الكتابة
                 const synced = await pushCatalogToGitHub('ربط متجر nonah وتفعيل النشر التلقائي');
                 if (synced) {
                     showToast('تم ربط مستودع GitHub بنجاح وتفعيل النشر التلقائي!');
@@ -843,107 +936,58 @@
             document.getElementById('footer-store-name').textContent = storeTitle;
             document.getElementById('form-currency-label').textContent = state.settings.currency;
 
-            // تعبئة حقول الإعدادات
-            document.getElementById('set-store-name').value = storeTitle;
-            document.getElementById('set-currency').value = state.settings.currency;
-            document.getElementById('set-whatsapp').value = state.settings.whatsapp || '';
-            document.getElementById('set-admin-pass').value = state.settings.adminPassword;
+            document.getElementById('setting-store-name').value = storeTitle;
+            document.getElementById('setting-currency').value = state.settings.currency;
+            document.getElementById('setting-whatsapp').value = state.settings.whatsapp || '';
 
             document.getElementById('gh-owner').value = state.github.owner || '';
             document.getElementById('gh-repo').value = state.github.repo || '';
             document.getElementById('gh-branch').value = state.github.branch || 'main';
             document.getElementById('gh-token').value = state.github.token || '';
 
-            const ghBadge = document.getElementById('github-status-badge');
-            if (state.github.owner && state.github.repo && state.github.token) {
-                ghBadge.textContent = 'متصل بـ GitHub';
-                ghBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-white border border-emerald-200/40';
+            const isLinked = Boolean(state.github.owner && state.github.repo && state.github.token);
+            const statusBadge = document.getElementById('github-status-badge');
+            const warningBanner = document.getElementById('github-warning-banner');
+
+            if (isLinked) {
+                statusBadge.textContent = 'متصل بـ GitHub ✓';
+                statusBadge.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-white border border-emerald-200/40';
+                warningBanner.classList.add('hidden');
             } else {
-                ghBadge.textContent = 'غير مربوط بـ GitHub';
-                ghBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white';
+                statusBadge.textContent = 'غير مربوط بـ GitHub';
+                statusBadge.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/20 text-white';
+                warningBanner.classList.remove('hidden');
             }
         }
 
-        function escapeHTML(str) {
-            if (!str) return '';
-            return String(str).replace(/[&<>"']/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            })[m]);
-        }
-
-        function escapeJsString(str) {
-            if (!str) return '';
-            return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-        }
-
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const bg = type === 'error' ? 'bg-red-600' : (type === 'info' ? 'bg-kitty-700' : 'bg-kitty-900');
-            toast.className = `${bg} text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-xl transition-all duration-300 transform translate-y-2 opacity-0`;
-            toast.textContent = message;
-            container.appendChild(toast);
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3400);
-        }
-
-        // إدارة الأقسام والبحث والفرز
+        // عرض شريط الأقسام
         function renderCategories() {
             const bar = document.getElementById('categories-bar');
             const allCats = ['الكل', ...state.categories];
+
             bar.innerHTML = allCats.map(cat => {
-                const active = state.selectedCategory === cat;
+                const isActive = state.selectedCategory === cat;
                 return `
-                    <button type="button" onclick="selectCategory('${escapeJsString(cat)}')" 
+                    <button onclick="selectCategory('${escapeHTML(cat)}')"
                         class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
-                            active 
-                            ? 'bg-gradient-to-l from-kitty-600 to-kitty-500 text-white shadow-sm' 
-                            : 'bg-white text-kitty-800 border border-kitty-200 hover:bg-kitty-50'
+                            isActive
+                            ? 'bg-gradient-to-l from-kitty-600 to-kitty-500 text-white shadow-kawaii'
+                            : 'bg-white text-kitty-900 border border-kitty-200/80 hover:bg-kitty-100/70'
                         }">
                         ${escapeHTML(cat)}
                     </button>
                 `;
             }).join('');
-        }
 
-        function selectCategory(cat) {
-            state.selectedCategory = cat;
-            renderCategories();
-            renderProducts();
-        }
-
-        function handleSearch(val) {
-            state.searchQuery = val;
-            const dInput = document.getElementById('search-input-desktop');
-            const mInput = document.getElementById('search-input-mobile');
-            if (dInput && dInput.value !== val) dInput.value = val;
-            if (mInput && mInput.value !== val) mInput.value = val;
-            renderProducts();
-        }
-
-        function handleSort(val) {
-            state.sortBy = val;
-            renderProducts();
-        }
-
-        function resetFilters() {
-            state.selectedCategory = 'الكل';
-            handleSearch('');
-            renderCategories();
-            renderProducts();
+            updateCategoryDropdown();
         }
 
         function updateCategoryDropdown() {
             const select = document.getElementById('prod-category-select');
-            select.innerHTML = state.categories.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('') +
-                `<option value="__NEW__">+ إضافة قسم جديد...</option>`;
+            if (!select) return;
+            select.innerHTML = state.categories.map(cat =>
+                `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`
+            ).join('') + `<option value="__NEW__">+ إضافة قسم جديد...</option>`;
         }
 
         function handleCategorySelectChange(val) {
@@ -970,7 +1014,7 @@
             return [];
         }
 
-        // تقليب الصور تلقائياً داخل بطاقات المنتجات الحية
+        // تقليب الصور تلقائياً داخل بطاقات المنتجات الحية كل 2.6 ثانية
         function startCardAutoSlideshow() {
             if (state.cardAutoSlideTimer) {
                 clearInterval(state.cardAutoSlideTimer);
@@ -993,11 +1037,9 @@
             if (imgEl && imgs[idx]) {
                 imgEl.style.opacity = '0.35';
                 setTimeout(() => {
-                    if (imgEl) {
-                        imgEl.src = imgs[idx];
-                        imgEl.style.opacity = '1';
-                    }
-                }, 120);
+                    imgEl.src = imgs[idx];
+                    imgEl.style.opacity = '1';
+                }, 130);
             }
 
             const dotsWrap = document.getElementById(`card-dots-${productId}`);
@@ -1005,7 +1047,7 @@
                 Array.from(dotsWrap.children).forEach((dot, dIdx) => {
                     dot.className = dIdx === idx
                         ? 'w-4 h-1.5 rounded-full bg-kitty-600 transition-all duration-300'
-                        : 'w-1.5 h-1.5 rounded-full bg-white/80 hover:bg-white transition-all duration-300';
+                        : 'w-1.5 h-1.5 rounded-full bg-white/85 hover:bg-white transition-all duration-300';
                 });
             }
         }
@@ -1033,17 +1075,16 @@
             updateCardSlideDOM(productId, imgs, idx);
         }
 
-        // نافذة عرض تفاصيل المنتج وتقليب الصور بحجم أكبر
+        // نافذة العرض السريع وتقليب الصور الـ 5 بحجم أكبر
         function openProductDetailModal(productId, startIdx = 0) {
             const product = state.products.find(p => p.id === productId);
             if (!product) return;
             const imgs = getProductImages(product);
-            const fallbackImg = "https://placehold.co/600x450/ffe4ee/e11d6b?text=nonah+Store";
+            const fallbackImg = "https://placehold.co/600x450/ffe4ee/e11d58?text=nonah+Store";
             const safeImgs = imgs.length > 0 ? imgs : [fallbackImg];
 
             state.detailProductId = productId;
-            const currentCardIdx = state.cardSlideIndices[productId] || startIdx || 0;
-            state.detailImageIdx = Math.min(currentCardIdx, safeImgs.length - 1);
+            state.detailImageIdx = Math.min(startIdx, safeImgs.length - 1);
 
             document.getElementById('detail-category').textContent = product.category || 'عام';
             document.getElementById('detail-name').textContent = product.name;
@@ -1058,12 +1099,19 @@
 
             const prevBtn = document.getElementById('detail-prev-btn');
             const nextBtn = document.getElementById('detail-next-btn');
+            const counterEl = document.getElementById('detail-image-counter');
+            const thumbsWrap = document.getElementById('detail-thumbs-wrapper');
+
             if (safeImgs.length > 1) {
                 prevBtn.classList.remove('hidden');
                 nextBtn.classList.remove('hidden');
+                counterEl.classList.remove('hidden');
+                thumbsWrap.classList.remove('hidden');
             } else {
                 prevBtn.classList.add('hidden');
                 nextBtn.classList.add('hidden');
+                counterEl.classList.add('hidden');
+                thumbsWrap.classList.add('hidden');
             }
 
             renderDetailModalImages(safeImgs);
@@ -1073,17 +1121,20 @@
         function renderDetailModalImages(imgs) {
             const mainImg = document.getElementById('detail-main-image');
             const thumbsEl = document.getElementById('detail-thumbs');
+            const counterEl = document.getElementById('detail-image-counter');
             const idx = state.detailImageIdx % imgs.length;
 
             mainImg.src = imgs[idx];
+            counterEl.textContent = `${idx + 1} / ${imgs.length}`;
+
             if (imgs.length <= 1) {
                 thumbsEl.innerHTML = '';
                 return;
             }
 
             thumbsEl.innerHTML = imgs.map((src, i) => `
-                <button type="button" onclick="selectDetailThumb(${i})" 
-                    class="w-12 h-12 rounded-xl overflow-hidden border-2 transition-all ${i === idx ? 'border-kitty-600 scale-105' : 'border-kitty-100 opacity-75 hover:opacity-100'}">
+                <button type="button" onclick="selectDetailThumb(${i})"
+                    class="w-12 h-12 rounded-xl overflow-hidden border-2 transition-all ${i === idx ? 'border-kitty-600 scale-105 shadow-xs' : 'border-kitty-100 opacity-70 hover:opacity-100'}">
                     <img src="${src}" class="w-full h-full object-cover">
                 </button>
             `).join('');
@@ -1124,8 +1175,8 @@
             let filtered = state.products.filter(p => {
                 const matchesCat = state.selectedCategory === 'الكل' || p.category === state.selectedCategory;
                 const q = state.searchQuery.trim().toLowerCase();
-                const matchesSearch = !q || 
-                    p.name.toLowerCase().includes(q) || 
+                const matchesSearch = !q ||
+                    p.name.toLowerCase().includes(q) ||
                     (p.description && p.description.toLowerCase().includes(q)) ||
                     (p.category && p.category.toLowerCase().includes(q));
                 return matchesCat && matchesSearch;
@@ -1144,7 +1195,7 @@
             if (filtered.length === 0) {
                 grid.innerHTML = '';
                 emptyState.classList.remove('hidden');
-                
+
                 if (state.products.length === 0) {
                     emptyTitle.textContent = 'متجر nonah جاهز لإضافة منتجاتك الأولى';
                     emptySub.textContent = 'لا توجد أصناف معروضة حالياً. ترقبي إضافة أجمل منتجات متجر nonah قريباً!';
@@ -1158,7 +1209,7 @@
             }
 
             emptyState.classList.add('hidden');
-            const fallbackImg = "https://placehold.co/600x450/ffe4ee/e11d6b?text=nonah+Store";
+            const fallbackImg = "https://placehold.co/600x450/ffe4ee/e11d58?text=nonah+Store";
 
             grid.innerHTML = filtered.map(product => {
                 const imgs = getProductImages(product);
@@ -1168,41 +1219,41 @@
 
                 return `
                 <div class="bg-white rounded-[1.75rem] border border-kitty-100 overflow-hidden shadow-kawaii hover:shadow-kawaii-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col group">
-                    <div onclick="openProductDetailModal('${escapeJsString(product.id)}')" class="relative aspect-[4/3] bg-kitty-50 overflow-hidden cursor-pointer select-none">
-                        <img id="card-img-${escapeHTML(product.id)}"
-                             src="${currentSrc}" 
+                    <div onclick="openProductDetailModal('${product.id}', ${activeIdx})" class="relative aspect-[4/3] bg-kitty-50 overflow-hidden cursor-pointer select-none">
+                        <img id="card-img-${product.id}"
+                             src="${currentSrc}"
                              onerror="this.src='${fallbackImg}'"
-                             alt="${escapeHTML(product.name)}" 
+                             alt="${escapeHTML(product.name)}"
                              class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
-                        
-                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-kitty-700 border border-kitty-100 text-xs font-extrabold px-3.5 py-1 rounded-full shadow-sm z-10">
+
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-xs text-kitty-700 border border-kitty-100 text-xs font-extrabold px-3.5 py-1 rounded-full shadow-2xs z-10">
                             ${escapeHTML(product.category || 'عام')}
                         </span>
 
                         ${hasMultiple ? `
-                        <span class="absolute top-3 left-3 bg-kitty-950/65 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full z-10">
+                        <span class="absolute top-3 left-3 bg-kitty-950/65 backdrop-blur-xs text-white text-[10px] font-bold px-2.5 py-1 rounded-full z-10">
                             ${imgs.length} صور
                         </span>
-                        <button type="button" onclick="stepCardImage(event, '${escapeJsString(product.id)}', -1)" title="الصورة السابقة"
-                            class="flex opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-kitty-700 font-extrabold items-center justify-center shadow z-10">
+                        <button type="button" onclick="stepCardImage(event, '${product.id}', -1)" title="الصورة السابقة"
+                            class="flex opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-kitty-700 font-black items-center justify-center shadow z-10">
                             &#8250;
                         </button>
-                        <button type="button" onclick="stepCardImage(event, '${escapeJsString(product.id)}', 1)" title="الصورة التالية"
-                            class="flex opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-kitty-700 font-extrabold items-center justify-center shadow z-10">
+                        <button type="button" onclick="stepCardImage(event, '${product.id}', 1)" title="الصورة التالية"
+                            class="flex opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-kitty-700 font-black items-center justify-center shadow z-10">
                             &#8249;
                         </button>
-                        <div id="card-dots-${escapeHTML(product.id)}" class="absolute bottom-2.5 inset-x-0 flex items-center justify-center gap-1.5 z-10">
+                        <div id="card-dots-${product.id}" class="absolute bottom-2.5 inset-x-0 flex items-center justify-center gap-1.5 z-10">
                             ${imgs.map((_, i) => `
-                                <button type="button" onclick="setCardImage(event, '${escapeJsString(product.id)}', ${i})" aria-label="صورة ${i + 1}"
-                                    class="${i === activeIdx ? 'w-4 h-1.5 rounded-full bg-kitty-600 transition-all duration-300' : 'w-1.5 h-1.5 rounded-full bg-white/80 hover:bg-white transition-all duration-300'}"></button>
+                                <button type="button" onclick="setCardImage(event, '${product.id}', ${i})" aria-label="صورة ${i + 1}"
+                                    class="${i === activeIdx ? 'w-4 h-1.5 rounded-full bg-kitty-600 transition-all duration-300' : 'w-1.5 h-1.5 rounded-full bg-white/85 hover:bg-white transition-all duration-300'}"></button>
                             `).join('')}
                         </div>
                         ` : ''}
                     </div>
 
                     <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div onclick="openProductDetailModal('${escapeJsString(product.id)}')" class="cursor-pointer">
-                            <h3 class="font-extrabold text-kitty-950 text-base sm:text-lg mb-1.5 line-clamp-1" title="${escapeHTML(product.name)}">
+                        <div onclick="openProductDetailModal('${product.id}', ${activeIdx})" class="cursor-pointer">
+                            <h3 class="font-black text-kitty-950 text-base sm:text-lg mb-1.5 line-clamp-1" title="${escapeHTML(product.name)}">
                                 ${escapeHTML(product.name)}
                             </h3>
                             <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 mb-4 leading-relaxed">
@@ -1213,13 +1264,13 @@
                         <div class="pt-3.5 border-t border-kitty-50 flex items-center justify-between gap-2">
                             <div>
                                 <span class="text-[11px] text-kitty-500 font-bold block">السعر</span>
-                                <span class="text-lg sm:text-xl font-extrabold text-kitty-600">
+                                <span class="text-lg sm:text-xl font-black text-kitty-600">
                                     ${Number(product.price).toLocaleString()} <span class="text-xs font-bold">${escapeHTML(state.settings.currency)}</span>
                                 </span>
                             </div>
 
-                            <button type="button" onclick="addToCart('${escapeJsString(product.id)}')" 
-                                class="bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 active:scale-95 shadow-sm">
+                            <button onclick="addToCart('${product.id}')"
+                                class="bg-gradient-to-l from-kitty-600 to-kitty-500 hover:from-kitty-700 hover:to-kitty-600 text-white px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 active:scale-95 shadow-2xs">
                                 <span>+ أضف للسلة</span>
                             </button>
                         </div>
@@ -1228,10 +1279,37 @@
             `}).join('');
         }
 
-        // =================================================================
-        // بوابة الإدارة والصلاحيات
-        // =================================================================
-        function handleAdminAccess() {
+        function selectCategory(category) {
+            state.selectedCategory = category;
+            renderCategories();
+            renderProducts();
+        }
+
+        function handleSearch(value) {
+            state.searchQuery = value;
+            const dInput = document.getElementById('search-input-desktop');
+            const mInput = document.getElementById('search-input-mobile');
+            if (dInput && dInput.value !== value) dInput.value = value;
+            if (mInput && mInput.value !== value) mInput.value = value;
+            renderProducts();
+        }
+
+        function handleSort(value) {
+            state.sortBy = value;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            state.selectedCategory = 'الكل';
+            handleSearch('');
+            renderCategories();
+            renderProducts();
+        }
+
+        // =====================================================================
+        // إدارة الدخول المخفية عبر الزر السفلي
+        // =====================================================================
+        function handleAdminFooterClick() {
             if (state.isAdminLoggedIn) {
                 openAdminModal();
             } else {
@@ -1245,15 +1323,15 @@
             document.getElementById('admin-login-modal').classList.add('hidden');
         }
 
-        function verifyAdminLogin(event) {
+        function submitAdminLogin(event) {
             event.preventDefault();
-            const pass = document.getElementById('admin-password-input').value;
-            if (pass === state.settings.adminPassword) {
+            const entered = document.getElementById('admin-password-input').value;
+            if (entered === state.settings.adminPassword) {
                 state.isAdminLoggedIn = true;
                 sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'true');
                 closeAdminLoginModal();
                 openAdminModal();
-                showToast('أهلاً بكِ في لوحة إدارة متجر nonah');
+                showToast('مرحباً بكِ في لوحة إدارة متجر nonah');
             } else {
                 showToast('كلمة المرور غير صحيحة', 'error');
             }
@@ -1263,7 +1341,7 @@
             state.isAdminLoggedIn = false;
             sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
             closeAdminModal();
-            showToast('تم تسجيل الخروج من لوحة الإدارة');
+            showToast('تم تسجيل الخروج من الإدارة', 'info');
         }
 
         function openAdminModal(defaultTab = 'add') {
@@ -1283,17 +1361,17 @@
         function switchAdminTab(tabName) {
             document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-                btn.classList.remove('bg-kitty-600', 'text-white');
-                btn.classList.add('text-kitty-800', 'hover:bg-kitty-100');
+                btn.classList.remove('border-kitty-600', 'text-kitty-700', 'font-extrabold');
+                btn.classList.add('border-transparent', 'text-slate-500', 'font-bold');
             });
 
             document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
             const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-            activeBtn.classList.add('bg-kitty-600', 'text-white');
-            activeBtn.classList.remove('text-kitty-800', 'hover:bg-kitty-100');
+            activeBtn.classList.add('border-kitty-600', 'text-kitty-700', 'font-extrabold');
+            activeBtn.classList.remove('border-transparent', 'text-slate-500', 'font-bold');
         }
 
-        // ضغط صورة واحدة وتحويلها إلى DataURL
+        // ضغط صورة واحدة وتحويلها إلى DataURL لتبقى سريعة ومناسبة لملف GitHub JSON
         function compressImageFile(file) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1301,8 +1379,8 @@
                     const img = new Image();
                     img.onload = function() {
                         const canvas = document.createElement('canvas');
-                        const MAX_WIDTH = 700;
-                        const MAX_HEIGHT = 700;
+                        const MAX_WIDTH = 680;
+                        const MAX_HEIGHT = 680;
                         let width = img.width;
                         let height = img.height;
 
@@ -1322,7 +1400,7 @@
                         canvas.height = height;
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, width, height);
-                        resolve(canvas.toDataURL('image/jpeg', 0.75));
+                        resolve(canvas.toDataURL('image/jpeg', 0.74));
                     };
                     img.onerror = reject;
                     img.src = e.target.result;
@@ -1399,7 +1477,10 @@
                         class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-red-600/90 text-white text-[11px] font-bold flex items-center justify-center leading-none hover:bg-red-700">
                         &times;
                     </button>
-                    <span class="absolute bottom-0.5 right-0.5 bg-black/55 text-white text-[9px] font-bold px-1.5 rounded">${idx + 1}</span>
+                    ${idx === 0
+                        ? `<span class="absolute bottom-0.5 right-0.5 bg-kitty-600 text-white text-[8px] font-bold px-1 rounded">رئيسية</span>`
+                        : `<button type="button" onclick="setPrimaryUploadedImage(${idx})" title="تعيين كصورة رئيسية" class="absolute bottom-0.5 right-0.5 bg-black/60 hover:bg-kitty-600 text-white text-[9px] font-bold px-1.5 rounded">${idx + 1}</button>`
+                    }
                 </div>
             `).join('');
         }
@@ -1408,6 +1489,15 @@
             if (!state.uploadedImages[idx]) return;
             state.activePreviewImageIdx = idx;
             renderUploadedImagesUI();
+        }
+
+        function setPrimaryUploadedImage(idx) {
+            if (idx <= 0 || !state.uploadedImages[idx]) return;
+            const [picked] = state.uploadedImages.splice(idx, 1);
+            state.uploadedImages.unshift(picked);
+            state.activePreviewImageIdx = 0;
+            renderUploadedImagesUI();
+            showToast('تم تعيين الصورة كصورة رئيسية أولى');
         }
 
         function removeUploadedImage(idx) {
@@ -1426,18 +1516,13 @@
         async function saveProduct(event) {
             event.preventDefault();
             if (!state.isAdminLoggedIn) return;
-            
+
             const editId = document.getElementById('edit-product-id').value;
             const name = document.getElementById('prod-name').value.trim();
             const price = parseFloat(document.getElementById('prod-price').value);
             const selectCat = document.getElementById('prod-category-select').value;
             const newCatInput = document.getElementById('prod-new-category-input').value.trim();
             const description = document.getElementById('prod-desc').value.trim();
-
-            if (!name || isNaN(price) || price < 0) {
-                showToast('يرجى إدخال اسم وسعر صحيح للصنف', 'error');
-                return;
-            }
 
             let category = selectCat;
             if (selectCat === '__NEW__') {
@@ -1452,7 +1537,7 @@
             }
 
             const finalImages = state.uploadedImages.slice(0, MAX_PRODUCT_IMAGES);
-            if (finalImages.length === 0) {
+            if (finalImages.length === 0 && !editId) {
                 showToast('يرجى رفع صورة واحدة على الأقل للصنف من جهازك', 'error');
                 return;
             }
@@ -1467,14 +1552,16 @@
                 if (editId) {
                     const index = state.products.findIndex(p => p.id === editId);
                     if (index !== -1) {
+                        const existingImgs = getProductImages(state.products[index]);
+                        const mergedImgs = finalImages.length > 0 ? finalImages : existingImgs;
                         state.products[index] = {
                             ...state.products[index],
                             name,
                             price,
                             category,
                             description,
-                            images: finalImages,
-                            image: finalImages[0] || ''
+                            images: mergedImgs,
+                            image: mergedImgs[0] || ''
                         };
                         state.cardSlideIndices[editId] = 0;
                         commitMsg = `تعديل صنف: ${name}`;
@@ -1502,10 +1589,7 @@
                 renderAdminProductsList();
 
                 // المزامنة التلقائية مع GitHub ليظهر عند جميع الزوار
-                const synced = await pushCatalogToGitHub(commitMsg);
-                if (!synced) {
-                    showToast(editId ? 'تم حفظ التعديلات محلياً في المتجر' : 'تمت إضافة الصنف محلياً في المتجر');
-                }
+                await pushCatalogToGitHub(commitMsg);
 
                 resetProductForm();
                 closeAdminModal();
@@ -1524,14 +1608,14 @@
             document.getElementById('edit-product-id').value = product.id;
             document.getElementById('prod-name').value = product.name;
             document.getElementById('prod-price').value = product.price;
-            
+
             if (!state.categories.includes(product.category)) {
                 state.categories.push(product.category);
                 updateCategoryDropdown();
             }
             document.getElementById('prod-category-select').value = product.category;
             document.getElementById('prod-new-category-input').classList.add('hidden');
-            
+
             document.getElementById('prod-desc').value = product.description || '';
             document.getElementById('cancel-edit-btn').classList.remove('hidden');
 
@@ -1545,17 +1629,14 @@
             state.products = state.products.filter(p => p.id !== id);
             state.cart = state.cart.filter(item => item.productId !== id);
             delete state.cardSlideIndices[id];
-            
+
             persistLocalState();
             renderCategories();
             renderProducts();
             renderAdminProductsList();
             updateCartUI();
 
-            const synced = await pushCatalogToGitHub(`حذف صنف: ${target ? target.name : id}`);
-            if (!synced) {
-                showToast('تم حذف الصنف بنجاح');
-            }
+            await pushCatalogToGitHub(`حذف صنف: ${target ? target.name : id}`);
         }
 
         function resetProductForm() {
@@ -1578,7 +1659,7 @@
 
             container.innerHTML = state.products.map(p => {
                 const imgs = getProductImages(p);
-                const thumbSrc = imgs[0] || "https://placehold.co/120x120/ffe4ee/e11d6b?text=nonah";
+                const thumbSrc = imgs[0] || "https://placehold.co/120x120/ffe4ee/e11d58?text=nonah";
                 return `
                 <div class="p-3.5 flex items-center justify-between gap-4 hover:bg-kitty-50/40 transition-colors">
                     <div class="flex items-center gap-3 min-w-0">
@@ -1593,10 +1674,10 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" onclick="editProduct('${escapeJsString(p.id)}')" class="px-3 py-1.5 text-xs font-bold text-kitty-700 bg-kitty-100 hover:bg-kitty-200 rounded-full transition-colors">
+                        <button onclick="editProduct('${p.id}')" class="px-3 py-1.5 text-xs font-bold text-kitty-700 bg-kitty-100 hover:bg-kitty-200 rounded-full transition-colors">
                             تعديل
                         </button>
-                        <button type="button" onclick="deleteProduct('${escapeJsString(p.id)}')" class="px-3 py-1.5 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 rounded-full transition-colors">
+                        <button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 rounded-full transition-colors">
                             حذف
                         </button>
                     </div>
@@ -1604,34 +1685,24 @@
             `}).join('');
         }
 
-        // إدارة الأقسام في لوحة التحكم
-        function renderAdminCategoriesList() {
-            const container = document.getElementById('admin-categories-list');
-            container.innerHTML = state.categories.map(cat => `
-                <div class="bg-kitty-50 border border-kitty-200 px-3.5 py-1.5 rounded-full flex items-center gap-2 text-xs font-bold text-kitty-900">
-                    <span>${escapeHTML(cat)}</span>
-                    <button type="button" onclick="deleteCategory('${escapeJsString(cat)}')" class="text-red-500 hover:text-red-700 font-extrabold">&times;</button>
-                </div>
-            `).join('');
-        }
-
+        // إدارة الأقسام
         async function addNewCategory(event) {
             event.preventDefault();
             const input = document.getElementById('new-category-name');
             const name = input.value.trim();
             if (!name) return;
+
             if (state.categories.includes(name)) {
                 showToast('هذا القسم موجود مسبقاً', 'error');
                 return;
             }
+
             state.categories.push(name);
             input.value = '';
             persistLocalState();
             renderCategories();
             renderAdminCategoriesList();
-            updateCategoryDropdown();
             await pushCatalogToGitHub(`إضافة قسم: ${name}`);
-            showToast('تمت إضافة القسم بنجاح');
         }
 
         async function deleteCategory(catName) {
@@ -1640,40 +1711,48 @@
             persistLocalState();
             renderCategories();
             renderAdminCategoriesList();
-            updateCategoryDropdown();
+            renderProducts();
             await pushCatalogToGitHub(`حذف قسم: ${catName}`);
-            showToast('تم حذف القسم');
         }
 
-        async function saveStoreSettings(event) {
-            event.preventDefault();
-            state.settings.storeName = document.getElementById('set-store-name').value.trim() || DEFAULT_SETTINGS.storeName;
-            state.settings.currency = document.getElementById('set-currency').value.trim() || DEFAULT_SETTINGS.currency;
-            state.settings.whatsapp = document.getElementById('set-whatsapp').value.trim();
-            state.settings.adminPassword = document.getElementById('set-admin-pass').value.trim() || '1234';
+        function renderAdminCategoriesList() {
+            const container = document.getElementById('admin-categories-list');
+            container.innerHTML = state.categories.map(cat => `
+                <div class="inline-flex items-center gap-2 bg-kitty-50 border border-kitty-200 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-kitty-900">
+                    <span>${escapeHTML(cat)}</span>
+                    <button onclick="deleteCategory('${escapeHTML(cat)}')" class="text-red-500 hover:text-red-700 font-black text-base leading-none">&times;</button>
+                </div>
+            `).join('');
+        }
 
+        // حفظ إعدادات المتجر ونشرها
+        async function saveStoreSettings() {
+            const newName = document.getElementById('setting-store-name').value.trim();
+            const newCurr = document.getElementById('setting-currency').value.trim();
+            const newWa = document.getElementById('setting-whatsapp').value.trim();
+            const newPass = document.getElementById('setting-admin-pass').value.trim();
+
+            if (newName) state.settings.storeName = newName;
+            if (newCurr) state.settings.currency = newCurr;
+            state.settings.whatsapp = newWa;
+            if (newPass) state.settings.adminPassword = newPass;
+
+            document.getElementById('setting-admin-pass').value = '';
             persistLocalState();
             applySettingsToUI();
             renderProducts();
+            renderAdminProductsList();
             updateCartUI();
+
             await pushCatalogToGitHub('تحديث إعدادات متجر nonah');
             showToast('تم حفظ الإعدادات بنجاح');
         }
 
-        // =================================================================
+        // =====================================================================
         // سلة المشتريات والطلب عبر واتساب
-        // =================================================================
-        function openCartDrawer() {
-            document.getElementById('cart-drawer').classList.remove('hidden');
-            updateCartUI();
-        }
-
-        function closeCartDrawer() {
-            document.getElementById('cart-drawer').classList.add('hidden');
-        }
-
+        // =====================================================================
         function addToCart(productId) {
-            const existing = state.cart.find(i => i.productId === productId);
+            const existing = state.cart.find(item => item.productId === productId);
             if (existing) {
                 existing.qty += 1;
             } else {
@@ -1681,90 +1760,162 @@
             }
             persistLocalState();
             updateCartUI();
-            showToast('تمت إضافة المنتج إلى السلة');
+            showToast('تمت إضافة الصنف إلى حقيبة التسوق');
         }
 
         function updateCartQty(productId, delta) {
-            const item = state.cart.find(i => i.productId === productId);
-            if (!item) return;
-            item.qty += delta;
-            if (item.qty <= 0) {
-                state.cart = state.cart.filter(i => i.productId !== productId);
+            const index = state.cart.findIndex(item => item.productId === productId);
+            if (index === -1) return;
+
+            state.cart[index].qty += delta;
+            if (state.cart[index].qty <= 0) {
+                state.cart.splice(index, 1);
             }
             persistLocalState();
             updateCartUI();
         }
 
         function updateCartUI() {
-            const badge = document.getElementById('cart-badge');
-            const container = document.getElementById('cart-items-container');
-            const totalEl = document.getElementById('cart-total-price');
-
-            // تنظيف العناصر المحذوفة من المتجر تلقائياً
             state.cart = state.cart.filter(item => state.products.some(p => p.id === item.productId));
 
             const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
-            badge.textContent = totalItems;
+            document.getElementById('cart-badge').textContent = totalItems;
+
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
 
             if (state.cart.length === 0) {
-                container.innerHTML = `<div class="text-center py-12 text-xs sm:text-sm text-slate-400">سلة المشتريات فارغة حالياً.</div>`;
-                totalEl.textContent = `0 ${state.settings.currency}`;
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-kitty-700/60">
+                        <svg class="w-16 h-16 mb-3 text-kitty-200" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <p class="font-bold text-sm text-kitty-950">حقيبة التسوق فارغة حالياً</p>
+                        <p class="text-xs mt-1">أضيفي المنتجات اللطيفة التي تعجبك للبدء بالطلب</p>
+                    </div>
+                `;
                 return;
             }
 
+            footer.classList.remove('hidden');
             let totalAmount = 0;
+
             container.innerHTML = state.cart.map(item => {
                 const product = state.products.find(p => p.id === item.productId);
                 if (!product) return '';
                 const itemTotal = product.price * item.qty;
                 totalAmount += itemTotal;
                 const imgs = getProductImages(product);
-                const thumbSrc = imgs[0] || "https://placehold.co/120x120/ffe4ee/e11d6b?text=nonah";
+                const thumbSrc = imgs[0] || "https://placehold.co/120x120/ffe4ee/e11d58?text=nonah";
 
                 return `
                     <div class="flex items-center gap-3.5 bg-kitty-50/40 p-3 rounded-2xl border border-kitty-100">
                         <img src="${thumbSrc}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-white border border-kitty-100">
                         <div class="flex-1 min-w-0">
                             <h4 class="font-extrabold text-xs sm:text-sm text-kitty-950 truncate">${escapeHTML(product.name)}</h4>
-                            <span class="text-xs font-bold text-kitty-600 block mt-0.5">${Number(product.price).toLocaleString()} ${escapeHTML(state.settings.currency)}</span>
+                            <p class="text-xs font-black text-kitty-600 mt-0.5">${Number(product.price).toLocaleString()} ${escapeHTML(state.settings.currency)}</p>
                             <div class="flex items-center gap-2 mt-2">
-                                <button type="button" onclick="updateCartQty('${escapeJsString(product.id)}', -1)" class="w-6 h-6 rounded-full bg-white border border-kitty-200 text-kitty-700 font-bold text-xs flex items-center justify-center hover:bg-kitty-100">-</button>
-                                <span class="text-xs font-extrabold px-1">${item.qty}</span>
-                                <button type="button" onclick="updateCartQty('${escapeJsString(product.id)}', 1)" class="w-6 h-6 rounded-full bg-white border border-kitty-200 text-kitty-700 font-bold text-xs flex items-center justify-center hover:bg-kitty-100">+</button>
+                                <button onclick="updateCartQty('${product.id}', -1)" class="w-6 h-6 rounded-full bg-white border border-kitty-200 hover:bg-kitty-100 font-bold text-xs flex items-center justify-center">-</button>
+                                <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+                                <button onclick="updateCartQty('${product.id}', 1)" class="w-6 h-6 rounded-full bg-white border border-kitty-200 hover:bg-kitty-100 font-bold text-xs flex items-center justify-center">+</button>
                             </div>
+                        </div>
+                        <div class="text-left font-black text-xs sm:text-sm text-kitty-900">
+                            ${itemTotal.toLocaleString()} ${escapeHTML(state.settings.currency)}
                         </div>
                     </div>
                 `;
             }).join('');
 
-            totalEl.textContent = `${totalAmount.toLocaleString()} ${state.settings.currency}`;
+            document.getElementById('cart-total-amount').textContent = `${totalAmount.toLocaleString()} ${state.settings.currency}`;
+        }
+
+        function openCartDrawer() {
+            document.getElementById('cart-drawer').classList.remove('hidden');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer').classList.add('hidden');
         }
 
         function checkoutViaWhatsApp() {
-            if (state.cart.length === 0) {
-                showToast('السلة فارغة! أضيفي منتجات أولاً', 'error');
+            if (state.cart.length === 0) return;
+
+            const customerName = document.getElementById('customer-name').value.trim();
+            const customerAddress = document.getElementById('customer-address').value.trim();
+
+            if (!customerName) {
+                showToast('يرجى إدخال الاسم لإتمام الطلب', 'error');
+                document.getElementById('customer-name').focus();
                 return;
             }
 
-            let lines = [`مرحباً *${state.settings.storeName}*، أرغب بطلب المنتجات التالية:\n`];
             let total = 0;
+            let lines = [
+                `🎀 *طلب جديد من ${state.settings.storeName}* 🎀`,
+                `👤 *الاسم:* ${customerName}`
+            ];
+            if (customerAddress) lines.push(`📍 *العنوان:* ${customerAddress}`);
+            lines.push(`------------------------`);
 
             state.cart.forEach((item, idx) => {
-                const p = state.products.find(prod => prod.id === item.productId);
-                if (p) {
-                    const sub = p.price * item.qty;
+                const product = state.products.find(p => p.id === item.productId);
+                if (product) {
+                    const sub = product.price * item.qty;
                     total += sub;
-                    lines.push(`${idx + 1}. ${p.name} (الكمية: ${item.qty}) — ${sub.toLocaleString()} ${state.settings.currency}`);
+                    lines.push(`${idx + 1}. ${product.name} (×${item.qty}) = ${sub.toLocaleString()} ${state.settings.currency}`);
                 }
             });
 
-            lines.push(`\n*الإجمالي:* ${total.toLocaleString()} ${state.settings.currency}`);
-            const message = encodeURIComponent(lines.join('\n'));
+            lines.push(`------------------------`);
+            lines.push(`💰 *الإجمالي:* ${total.toLocaleString()} ${state.settings.currency}`);
+
+            const messageText = encodeURIComponent(lines.join('\n'));
             const phone = (state.settings.whatsapp || '').replace(/[^0-9]/g, '');
 
-            const waUrl = phone ? `https://wa.me/${phone}?text=${message}` : `https://wa.me/?text=${message}`;
-            window.open(waUrl, '_blank');
+            if (!phone) {
+                showToast('يرجى إضافة رقم واتساب المتجر أولاً من إعدادات الإدارة', 'error');
+                return;
+            }
+
+            window.open(`https://wa.me/${phone}?text=${messageText}`, '_blank');
+        }
+
+        // =====================================================================
+        // أدوات مساعدة
+        // =====================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-kitty-950 text-white border-kitty-700',
+                error: 'bg-red-600 text-white border-red-500',
+                info: 'bg-kitty-600 text-white border-kitty-500'
+            };
+
+            toast.className = `${colors[type] || colors.success} border px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '🎀'}</span><span>${escapeHTML(message)}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
     </script>
 </body>
 </html>
+```
